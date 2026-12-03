@@ -1,0 +1,425 @@
+/* Dienstkalender Cloud – Gestaltung wie SSAweb (Designsystem „SSAweb Design“).
+   Grundwerte 1:1 aus SSAweb/Designsystem/project/tokens.css, Regeln aus SSAweb.Web/Content/ssaweb.css
+   (Blöcke „Dienstkalender Kalenderfarben“, „Dienstkalender mobil“, Knöpfe, Felder, Seiten).
+   Keine fremden Schriften oder Bilder; alle Farben über Variablen (Content-Security-Policy default-src 'self'). */
+
+/* ------------------------------------------------------------------ Grundwerte */
+:root {
+  --grund: #ffffff;
+  --flaeche: #eceef2;
+  --rahmen: #c8ccd3;
+  --rahmen-stark: #7b838f;
+  --spalte: #8d95a1;
+  --linie-fein: #e4e7ec;
+  --tabellenkopf: #f3f5f8;
+  --text: #15181c;
+  --text-leise: #545b67;
+  --primaer: #1a56b8;
+  --primaer-flaeche: #c3d5f5;
+  --kopf-oben: #1f60c6;
+  --zeile-hover: #f5f7fa;
+  --zeile-aktiv: #eef3fc;
+  --zeile-bearbeitung: #f7f9fd;
+  --flaeche-leise: #fafbfc;
+  --hinweis-flaeche: #f3f5f8;
+  --ok: #108a3c;
+  --ok-flaeche: #cdeed8;
+  --warn: #c25a00;
+  --warn-flaeche: #ffd9a6;
+  --kritisch: #d0201a;
+  --krit-flaeche: #fdd0cc;
+  --achtung-flaeche: #fff7e0;
+  --achtung-rand: #f0d58a;
+  --achtung-text: #5c4400;
+  --achtung-zeichen: #d9a400;
+  --tag: #ffe27a;
+  --nacht: #c6d7f6;
+  --frei: #e3e4e8;
+  --bsw: #7a36cc;
+  --bsw-flaeche: #e6d7fb;
+  --gold: #b07a00;
+  --gold-flaeche: #f6e3b0;
+  --tuerkis: #0f8a8a;
+  --tuerkis-flaeche: #d0efef;
+  --kopf-flaeche: #eceef1;
+  --gruppe-flaeche: #e2e5ea;
+  --kal-urlaub: #4f8a62;
+  --kal-urlaub-kopf: #d9eadf;
+  --kal-urlaub-flaeche: #eef6f0;
+  --kal-auslasser: #756e9e;
+  --kal-auslasser-kopf: #e2dff0;
+  --kal-auslasser-flaeche: #f3f2f9;
+  --kal-abwesend: #a07e45;
+  --kal-abwesend-kopf: #eee2c9;
+  --kal-abwesend-flaeche: #f9f4ea;
+  --pk-mehrstunden: #6a3fb5;
+  --pk-aushilfe: #1f7a45;
+  --pk-arbeitszeit: #5b6b7a;
+  --pk-flughafen: #0b5cad;
+  --schatten-karte: 0 1px 3px rgba(16,24,40,.06);
+  --schatten-tipp: 0 0 0 1px rgba(20,40,80,.08), 0 8px 22px rgba(20,40,80,.2);
+  --schatten-schwebend: 0 0 0 1px rgba(20,40,80,.08), 0 10px 28px rgba(20,40,80,.22);
+  --schatten-fenster: 0 0 0 1px rgba(20,40,80,.08), 0 16px 40px rgba(20,40,80,.26);
+  --inhalt-breite: 960px;
+  --karte-innen: 18px;
+  --karten-abstand: 16px;
+  --kopf-hoehe: 50px;
+  --radius-feld: 4px;
+  --radius-kasten: 8px;
+  --radius-karte: 10px;
+  --radius-rund: 999px;
+  --dauer-hover: .15s;
+  --kurve-auftauchen: cubic-bezier(0,0,.2,1);
+  --logo-feld: 27px;
+  --logo-zelle: 6px;
+  --logo-fuge: 1.5px;
+  --logo-rand: 3px;
+  --marke-schrift: 19px;
+  --marke-abstand: 9px;
+  --font-text: "Segoe UI", system-ui, sans-serif;
+  --schrift: var(--font-text); /* einzige Schriftfamilie */
+}
+
+/* ------------------------------------------------------------------ Grundlagen */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 14px/1.45 var(--schrift);
+  color: var(--text);
+  background: var(--flaeche);
+  display: flex; flex-direction: column;
+  overflow: hidden; /* die Seite scrollt nie, nur der Inhaltsrahmen */
+}
+a { color: var(--primaer); }
+
+.knopf, button {
+  display: inline-block; padding: 6px 12px; border: 1px solid var(--rahmen); background: var(--grund);
+  border-radius: var(--radius-feld); cursor: pointer; font: inherit; font-size: 13px; color: var(--text); text-decoration: none;
+}
+.knopf:hover, button:hover { border-color: var(--primaer); color: var(--primaer); }
+.knopf.primaer, button.primaer { background: var(--primaer); border-color: var(--primaer); color: #fff; }
+button:disabled { opacity: .4; cursor: default; }
+select { font: inherit; font-size: 13px; padding: 5px 6px; border: 1px solid var(--rahmen); border-radius: var(--radius-feld); background: var(--grund); color: var(--text); }
+select:focus, .knopf:focus, button:focus { outline: 2px solid var(--primaer); outline-offset: -1px; }
+.werkzeug button, .werkzeug .knopf { padding: 5px 10px; font-size: 12px; }
+.werkzeug select { font-size: 12.5px; }
+
+/* Laden und Meldungen */
+.laden { margin: auto; color: var(--text-leise); font-size: 13px; }
+.ah { font-size: 12px; padding: 3px 8px; margin: 6px 0 10px; border-radius: 3px; border-left: 3px solid; }
+.ah-info { border-color: var(--rahmen-stark); background: var(--flaeche); color: var(--text-leise); }
+.ah-warn { border-color: var(--warn); background: var(--warn-flaeche); color: var(--warn); }
+.ah .knopf, .hinweis-zeile .knopf { margin-left: 6px; padding: 2px 10px; font-size: 12px; vertical-align: baseline; }
+
+/* ------------------------------------------------------------------ Titelleiste (PC) */
+/* Verlauf wie der Kopf von SSAweb (einziger Verlauf), Logo und Name in schrift-marke; rechts Stand, Sprache, Abmelden */
+.titelleiste {
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  min-height: var(--kopf-hoehe); padding: 0 16px;
+  background: linear-gradient(180deg, var(--kopf-oben) 0%, var(--primaer) 100%); color: #fff;
+}
+.marke { position: relative; display: flex; align-items: center; gap: var(--marke-abstand); flex: 0 0 auto; color: #fff; }
+.marke > b { font-size: var(--marke-schrift); font-weight: 700; letter-spacing: .02em; line-height: 1; }
+.kopf-logo { display: inline-grid; grid-template-columns: repeat(3, var(--logo-zelle)); gap: var(--logo-fuge); padding: var(--logo-rand); width: var(--logo-feld); height: var(--logo-feld); border-radius: 5px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.25); }
+.kopf-logo i { width: var(--logo-zelle); height: var(--logo-zelle); border-radius: 1.5px; background: #fff; }
+.kopf-logo i.tag { background: var(--tag); }
+.kopf-logo i.nacht { background: var(--nacht); }
+.tl-rechts { display: flex; align-items: center; gap: 14px; min-width: 0; font-size: 12px; }
+.tl-stand { color: rgba(255,255,255,.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: help; }
+.tl-name { color: rgba(255,255,255,.85); white-space: nowrap; }
+.tl-abmelden { color: #fff; text-decoration: none; font-size: 13px; white-space: nowrap; }
+.tl-abmelden:hover { text-decoration: underline; }
+.tl-abmelden:focus-visible, .sprachwahl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* Sprache als Umschalter: gewählte Sprache weiß mit blauer Schrift */
+.sprachwahl { display: inline-flex; border: 1px solid rgba(255,255,255,.5); border-radius: var(--radius-feld); overflow: hidden; }
+.sprachwahl button { padding: 2px 8px; border: 0; border-radius: 0; background: transparent; color: #fff; font-size: 12px; font-weight: 600; line-height: 20px; }
+.sprachwahl button + button { border-left: 1px solid rgba(255,255,255,.5); }
+.sprachwahl button:hover { background: rgba(255,255,255,.12); color: #fff; }
+.sprachwahl button[aria-pressed="true"] { background: #fff; color: var(--primaer); cursor: default; }
+.sprachwahl button:focus { outline: none; }
+
+/* ------------------------------------------------------------------ Seiten */
+main { flex: 1 1 auto; min-height: 0; padding: 10px 16px 6px; display: flex; flex-direction: column; }
+.seite {
+  flex: 1 1 auto; min-height: 0; overflow: auto;
+  background: var(--grund); border: 1px solid var(--rahmen); border-radius: var(--radius-feld);
+  padding: 4px 16px 16px;
+}
+.seiten-kopf h2 { font-size: 15px; margin: 12px 0 2px; }
+.seiten-kopf p { margin: 0 0 8px; font-size: 12px; color: var(--text-leise); max-width: 900px; }
+.klein { font-size: 11px; color: var(--text-leise); }
+.werkzeug { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 12px; }
+.werkzeug label { display: inline-flex; align-items: center; gap: 4px; color: var(--text-leise); }
+.kalender-rahmen { overflow: auto; border: 1px solid var(--rahmen); border-radius: 4px; background: var(--grund); }
+/* Titel und Leiste bleiben stehen, nur der Rahmen der Tabelle scrollt */
+.seite.mit-rahmen { display: flex; flex-direction: column; overflow: hidden; }
+.seite.mit-rahmen > * { flex: 0 0 auto; }
+.seite.mit-rahmen > .kalender-rahmen { flex: 1 1 auto; min-height: 120px; }
+.legende-zeile { margin: 6px 0 0; color: var(--text-leise); line-height: 2; }
+
+/* Meldungsseite (nicht eingetragen, keine Daten, nicht erreichbar) */
+main.meldung-seite { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 48px 16px; overflow: auto; }
+.meldung-karte { width: 100%; max-width: 520px; padding: 20px var(--karte-innen); background: var(--grund); border: 1px solid var(--linie-fein); border-radius: var(--radius-karte); box-shadow: var(--schatten-karte); }
+.meldung-karte h2 { margin: 0 0 6px; font-size: 15px; }
+.meldung-karte p { margin: 0 0 6px; font-size: 13px; color: var(--text-leise); }
+.meldung-karte .knoepfe { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+/* ------------------------------------------------------------------ Dienstkalender „Kalenderfarben“ (PC) */
+/* Spalten Urlaub/Auslasser/Abwesend in den Kalenderfarben --kal-*, Namen als runde Kacheln gleicher Breite */
+.dienstkalender .uk-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; }
+.dienstkalender .uk-leiste label, .dienstkalender .uk-monatwahl, .dienstkalender .uk-monatknoepfe { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--text-leise); }
+.dienstkalender .uk-leiste select { color: var(--text); }
+.dienstkalender .uk-leiste .knopf { padding: 4px 10px; }
+.dienstkalender .uk-monatwahl select { min-width: 150px; }
+.dienstkalender .uk-monatknoepfe { gap: 4px; }
+.dienstkalender .uk-monatknoepfe .knopf { min-width: 50px; padding: 4px 8px; text-align: center; }
+.dienstkalender .uk-rahmen { border: 1px solid var(--linie-fein); border-radius: var(--radius-karte); box-shadow: var(--schatten-karte); background: var(--grund); }
+.dienstkalender table.uk-tab { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.dienstkalender .uk-tab thead th { position: sticky; top: 0; z-index: 2; padding: 8px 10px; background: var(--tabellenkopf); border-bottom: 1px solid var(--linie-fein); text-align: left; font-size: 12px; font-weight: 600; color: var(--text-leise); white-space: nowrap; }
+.dienstkalender .uk-tab thead th.s-url { background: var(--kal-urlaub-kopf); }
+.dienstkalender .uk-tab thead th.s-aus { background: var(--kal-auslasser-kopf); }
+.dienstkalender .uk-tab thead th.s-abw { background: var(--kal-abwesend-kopf); }
+.dienstkalender .uk-tab td { padding: 5px 10px; border-bottom: 1px solid var(--linie-fein); vertical-align: middle; }
+.dienstkalender .uk-tab td.s-url { background: var(--kal-urlaub-flaeche); white-space: nowrap; }
+.dienstkalender .uk-tab td.s-aus { background: var(--kal-auslasser-flaeche); }
+.dienstkalender .uk-tab td.s-abw { background: var(--kal-abwesend-flaeche); }
+.dienstkalender .uk-tab td.kacheln { min-width: 240px; line-height: 0; padding-top: 4px; padding-bottom: 4px; }
+.dienstkalender .uk-tab td.kacheln .uk-k { line-height: 1.5; margin-top: 1px; margin-bottom: 1px; }
+.dienstkalender .uk-tab td.datum, .dienstkalender .uk-tab td.status { width: 1%; white-space: nowrap; }
+.dienstkalender .uk-tab td.ich { min-width: 100px; }
+.dienstkalender .uk-tab td.aushilfe { min-width: 70px; font-size: 12px; color: var(--text-leise); }
+/* Monatszeile in der eingestellten Sprache, bleibt unter dem Kopf sichtbar; Sprung per Monatsknopf landet darunter */
+.dienstkalender .uk-tab tr.uk-mon { scroll-margin-top: 34px; }
+.dienstkalender .uk-tab tr.uk-mon th { position: sticky; top: 33px; z-index: 1; padding: 12px 10px 6px; background: var(--grund); border-bottom: 1px solid var(--rahmen); text-align: left; font-size: 14px; font-weight: 600; color: var(--text); }
+/* dienstfreie Tage leise und schmal (Jahresansicht 15 % niedriger), heutiger Tag wie ein gewählter Listeneintrag */
+.dienstkalender .uk-tab tr.aus td { padding-top: 2px; padding-bottom: 2px; font-size: 11.5px; color: var(--text-leise); }
+.dienstkalender .uk-tab tr.aus td.g { background: var(--flaeche-leise); }
+.dienstkalender .uk-tab tr.aus .uk-dm { font-weight: 400; }
+.dienstkalender .uk-tab.jahr tr.aus td { line-height: 13.5px; }
+.dienstkalender .uk-tab tr.heute td.g { background: var(--zeile-aktiv); }
+.dienstkalender .uk-tab tr.heute td:first-child { box-shadow: inset 3px 0 0 var(--primaer); }
+.dienstkalender .uk-wt { display: inline-block; width: 20px; color: var(--text-leise); }
+.dienstkalender .uk-dm { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dienstkalender .uk-wt.rot, .dienstkalender .uk-dm.rot { color: var(--kritisch); }
+.dienstkalender .uk-d { display: inline-block; min-width: 18px; padding: 1px 5px; border-radius: var(--radius-feld); font-size: 11.5px; font-weight: 700; text-align: center; color: var(--text); }
+.dienstkalender .uk-d.t { background: var(--tag); }
+.dienstkalender .uk-d.n { background: var(--nacht); }
+/* Status: Personal nur rot (fehlt) oder schwarz (genau); Funktion als Chip nur mit Bezeichnung */
+.dienstkalender .uk-st { margin-right: 6px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: help; }
+.dienstkalender .uk-st.rot { color: var(--kritisch); }
+.dienstkalender .uk-fk { display: inline-block; margin-right: 4px; padding: 0 7px; border: 1px solid var(--text); border-radius: var(--radius-rund); font-size: 11px; font-weight: 600; line-height: 17px; color: var(--text); cursor: help; }
+.dienstkalender .uk-fk.rot { border-color: var(--kritisch); background: var(--krit-flaeche); color: var(--kritisch); }
+.dienstkalender .uk-ich { display: block; font-size: 12px; font-weight: 600; color: var(--primaer); }
+.dienstkalender .uk-ich.ich-abwesend, .dienstkalender .uk-ich.ich-bsw { font-weight: 400; color: var(--text-leise); }
+/* Kacheln: rund, gleich breit, Rand in der Farbe der Spalte; eigener Eintrag blau mit weißer Schrift (auch gestrichen) */
+.dienstkalender .uk-k { display: inline-block; box-sizing: border-box; width: 106px; height: 22px; margin: 1px 4px 1px 0; padding: 1px 6px; border: 1px solid var(--rahmen); border-radius: var(--radius-rund); background: var(--grund); font-size: 12px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.dienstkalender td.s-url .uk-k { border-color: var(--kal-urlaub); }
+.dienstkalender td.s-aus .uk-k { border-color: var(--kal-auslasser); }
+.dienstkalender td.s-abw .uk-k { border-color: var(--kal-abwesend); }
+.dienstkalender .uk-k.weg { text-decoration: line-through; color: var(--text-leise); }
+.dienstkalender .uk-k.eigen, .dienstkalender td .uk-k.eigen { background: var(--primaer); border-color: var(--primaer); color: #fff; font-weight: 600; }
+.dienstkalender .uk-k.frei, .dienstkalender td .uk-k.frei { border: 1.5px dashed var(--ok); background: var(--grund); }
+.dienstkalender .legende-zeile .uk-k { width: auto; min-width: 40px; margin: 0 4px 0 10px; }
+.dienstkalender .legende-zeile .uk-k:first-child { margin-left: 0; }
+.dienstkalender .legende-zeile > span { margin-right: 4px; }
+
+/* ------------------------------------------------------------------ Dienstkalender mobil (Handy) */
+/* ohne Menü; blaue Titelleiste mit Logo, Monat und Leiste unten fest, nur die Tage scrollen; eine Zeile je Tag,
+   Tage ohne Eintrag 40 % schmäler, Tage mit Eintrag zweizeilig; auf breiten Bildschirmen höchstens 520 px */
+body.ansicht-mobil > main { padding: 0; }
+.seite.dk-mobil { display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 10px; border: 0; border-radius: 0; background: var(--flaeche); }
+.dk-mobil > * { flex: 0 0 auto; }
+.dk-titel { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: var(--kopf-hoehe); margin: 0 -10px 10px; padding: 0 16px; background: linear-gradient(180deg, var(--kopf-oben) 0%, var(--primaer) 100%); color: #fff; }
+.dk-titel .marke { color: #fff; min-width: 0; }
+.dk-titel .marke > b { font-size: var(--marke-schrift); font-weight: 700; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-titel .tl-rechts { gap: 10px; }
+.dk-geraet select { height: 28px; padding: 0 4px; border-radius: var(--radius-feld); border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.14); color: #fff; font-size: 12px; }
+.dk-geraet select option { color: var(--text); }
+.dk-monat { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 12px 7px; background: var(--tabellenkopf); border: 1px solid var(--linie-fein); border-radius: 12px 12px 0 0; font-size: 14px; font-weight: 600; }
+.dk-stand { font-size: 11px; font-weight: 400; color: var(--text-leise); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-liste { flex: 1 1 auto; min-height: 0; overflow: auto; background: var(--grund); border: 1px solid var(--linie-fein); border-top: 0; border-radius: 0 0 12px 12px; transition: transform .18s var(--kurve-auftauchen), opacity .18s;
+  /* Wischen wechselt den Monat: waagrecht weder zurückblättern im Browser noch verschieben, senkrecht scrollen und zoomen bleiben */
+  overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
+.dk-liste.weg-links { transform: translateX(-40px); opacity: .3; }
+.dk-liste.weg-rechts { transform: translateX(40px); opacity: .3; }
+.dk-liste details, .dk-zeile { border-bottom: 1px solid var(--linie-fein); }
+.dk-liste summary, .dk-zeile { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px; font-size: 13.5px; }
+.dk-liste summary { list-style: none; cursor: pointer; }
+.dk-liste summary::-webkit-details-marker { display: none; }
+.dk-liste summary::after { content: "›"; margin-left: 4px; color: var(--text-leise); font-size: 18px; transition: transform var(--dauer-hover); }
+.dk-liste details[open] summary::after { transform: rotate(90deg); }
+.dk-zeile { padding-right: 26px; }
+.dk-liste .ohne > summary, .dk-zeile.ohne { min-height: 24px; padding-top: 0; padding-bottom: 0; font-size: 12.5px; }
+.dk-liste .grau, .dk-liste .grau summary { background: var(--flaeche-leise); color: var(--text-leise); }
+.dk-liste .heute > summary, .dk-zeile.heute { box-shadow: inset 3px 0 0 var(--primaer); }
+.dk-liste .hinweis-zeile { padding: 12px; font-size: 13px; color: var(--text-leise); }
+/* Wochentag linksbündig, Datum rechtsbündig in eigenen Spalten, dicht zusammen (Wochentag und Datum je 2–3 px breiter als in SSAweb, im selben Feld von 66 px, damit „Mo“ und „23.11.“ nicht aneinanderstoßen) */
+.dk-dat { display: flex; flex: 0 0 66px; font-weight: 600; }
+.dk-liste .grau .dk-dat { font-weight: 400; color: var(--text-leise); }
+.dk-dat.rot, .dk-liste .grau .dk-dat.rot { color: var(--kritisch); }
+.dk-liste .grau .dk-dat.rot { color: color-mix(in srgb, var(--kritisch) 70%, var(--grund)); }
+.dk-wt { flex: 0 0 24px; text-align: left; }
+.dk-dm { flex: 0 0 40px; text-align: right; font-variant-numeric: tabular-nums; }
+/* Grund: Kürzel vorne (gleich breit), Bezeichnung oben, Turnus/Ort/Position darunter */
+.dk-gruende { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.dk-grund { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.dk-grund.g-abwesend .dk-g1 { color: var(--text-leise); }
+.dk-gt { display: flex; flex-direction: column; min-width: 0; }
+.dk-g1 { line-height: 1.25; }
+.dk-g2 { font-size: 12px; line-height: 1.25; color: var(--text-leise); }
+.dk-mobil .uk-d { display: inline-block; box-sizing: border-box; flex: 0 0 auto; min-width: 30px; padding: 1px 5px; border-radius: var(--radius-feld); font-size: 11.5px; font-weight: 700; text-align: center; color: var(--text); }
+.dk-mobil .uk-d.t { background: var(--tag); }
+.dk-mobil .uk-d.n { background: var(--nacht); }
+.dk-mobil .uk-d.leer { visibility: hidden; }
+.dk-kz { color: #fff !important; font-size: 10.5px !important; letter-spacing: -.1px; }
+.dk-kz.kz-bsw { background: var(--bsw); }
+.dk-kz.kz-m { background: var(--pk-mehrstunden); }
+.dk-kz.kz-a { background: var(--pk-aushilfe); }
+.dk-kz.kz-az { background: var(--pk-arbeitszeit); }
+.dk-kz.kz-fl { background: var(--pk-flughafen); }
+.dk-kz.kz-fl-ab { background: var(--kritisch); }
+/* Funktionen: rot fehlend in der Zeile (höchstens 3 je Zeile), genau erreicht aufgeklappt unter „Minimum“ */
+.dk-rechts { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: end; justify-items: end; gap: 3px; }
+.dk-mobil .uk-fk { display: inline-block; padding: 0 7px; border: 1px solid var(--text); border-radius: var(--radius-rund); font-size: 11px; font-weight: 600; line-height: 17px; color: var(--text); }
+.dk-mobil .uk-fk.rot { border-color: var(--kritisch); background: var(--krit-flaeche); color: var(--kritisch); }
+.dk-auf { padding: 2px 12px 10px 86px; }
+.dk-z { display: flex; gap: 10px; padding: 3px 0; font-size: 13px; line-height: 1.4; }
+.dk-l { flex: 0 0 64px; padding-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--text-leise); }
+.dk-w { flex: 1; min-width: 0; }
+.dk-w.leise, .dk-w .leise { color: var(--text-leise); }
+.dk-min { display: flex; flex-wrap: wrap; gap: 3px; padding-top: 1px; }
+.dk-mobil .uk-k { display: inline-block; box-sizing: border-box; width: 100px; height: 22px; margin: 1px 3px 1px 0; padding: 1px 6px; border: 1px solid var(--rahmen); border-radius: var(--radius-rund); background: var(--grund); font-size: 12px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.dk-mobil .s-url .uk-k { border-color: var(--kal-urlaub); }
+.dk-mobil .s-aus .uk-k { border-color: var(--kal-auslasser); }
+.dk-mobil .s-abw .uk-k { border-color: var(--kal-abwesend); }
+.dk-mobil .uk-k.weg { text-decoration: line-through; color: var(--text-leise); }
+.dk-mobil .uk-k.eigen { background: var(--primaer); border-color: var(--primaer); color: #fff; font-weight: 600; }
+.dk-mobil .uk-k.frei { border: 1.5px dashed var(--ok); }
+/* Leiste unten: Monat und Heute */
+.dk-unten { display: flex; align-items: center; gap: 6px; margin: 10px -10px 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--grund); border-top: 1px solid var(--linie-fein); }
+.dk-unten select { flex: 1; min-width: 0; height: 34px; font-size: 14px; color: var(--text); }
+.dk-unten .knopf, .dk-unten button { padding: 6px 12px; font-size: 14px; }
+.dk-unten .aus, .dk-unten button:disabled { opacity: .4; pointer-events: none; }
+
+/* ------------------------------------------------------------------ Umschalter Dienstkalender | Dienstplan (seit 30.11.2026) */
+/* PC: Menüpunkte in der Titelleiste wie das Hauptmenü von SSAweb (weißer Strich unter dem aktiven); Handy: kleiner Schalter */
+.tl-links { display: flex; align-items: stretch; gap: 18px; align-self: stretch; }
+.tl-links .marke { align-self: center; }
+.tl-menue { display: flex; align-items: stretch; gap: 4px; }
+.tl-menue button { position: relative; display: flex; align-items: center; padding: 0 12px; border: 0; border-radius: 0; background: transparent; color: rgba(255,255,255,.82); font-size: 16px; font-weight: 600; letter-spacing: .01em; }
+.tl-menue button:hover { color: #fff; background: rgba(255,255,255,.10); border: 0; }
+.tl-menue button[aria-current="page"] { color: #fff; }
+.tl-menue button[aria-current="page"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: #fff; }
+.tl-menue button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.dk-titel .marke { gap: 7px; }
+.mob-menue { display: inline-flex; border: 1px solid rgba(255,255,255,.55); border-radius: var(--radius-feld); overflow: hidden; }
+.mob-menue button { padding: 3px 9px; border: 0; border-radius: 0; background: transparent; color: #fff; font-size: 13px; font-weight: 600; line-height: 20px; }
+.mob-menue button:hover { background: rgba(255,255,255,.12); color: #fff; }
+.mob-menue button + button { border-left: 1px solid rgba(255,255,255,.55); }
+.mob-menue button[aria-current="page"] { background: #fff; color: var(--primaer); }
+.dk-titel .tl-rechts { position: relative; gap: 8px; }
+.dk-titel .sprachwahl button { padding: 2px 6px; }
+/* Handy-Menü (⋮): Stand und Abmelden */
+.dk-menue-knopf { padding: 0 6px; border: 0; background: transparent; color: #fff; font-size: 20px; line-height: 28px; }
+.dk-menue-knopf:hover { background: rgba(255,255,255,.12); color: #fff; }
+.dk-menue { position: absolute; top: calc(100% + 8px); right: 0; z-index: 30; display: flex; flex-direction: column; gap: 8px; min-width: 200px; padding: 10px 12px; background: var(--grund); border: 1px solid var(--rahmen); border-radius: var(--radius-karte); box-shadow: var(--schatten-schwebend); color: var(--text); }
+.dk-menue-stand { font-size: 12px; color: var(--text-leise); }
+.dk-menue-eintrag { color: var(--primaer); font-size: 14px; font-weight: 600; text-decoration: none; }
+
+/* Handy: Kopf über der Liste (Monat bzw. Schicht, Stand/Zeit klein, rechts „Heute“ bzw. „Jetzt“) */
+.dk-monat.mob-kopf { align-items: center; padding: 9px 12px 7px; }
+.mob-kopf b { font-size: 14px; }
+.mob-kopf .zeit { display: block; font-size: 11.5px; font-weight: 400; color: var(--text-leise); }
+.mob-kopf .kopf-jetzt { flex: none; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+.mob-kopf .kopf-jetzt:disabled { opacity: .4; }
+
+/* Streifen (Schichten bzw. Monate), waagrecht mit dem Finger schiebbar; Kacheln gleich hoch */
+.dk-unten.dk-streifen { padding-left: 0; padding-right: 0; }
+.streifen, .pc-streifen { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; touch-action: pan-x; }
+.streifen { flex: 1; min-width: 0; padding: 2px 12px; scrollbar-width: none; }
+.streifen::-webkit-scrollbar { display: none; }
+.st-chip { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 62px; height: 62px; padding: 4px 0 5px; border: 1px solid var(--rahmen); border-radius: 10px; background: var(--grund); scroll-snap-align: center; line-height: 1.1; color: var(--text); }
+.dk-unten .st-chip { padding: 4px 0 5px; font-size: 13px; }
+.st-chip small { font-size: 10.5px; color: var(--text-leise); }
+.st-chip b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.st-chip b .mo { font-size: 10.5px; font-weight: 600; }
+.st-chip .st-s { display: inline-flex; align-items: center; gap: 3px; margin-top: 2px; }
+.st-chip .st-s small { font-size: 9.5px; }
+.st-chip.an { border-color: var(--primaer); box-shadow: inset 0 0 0 1px var(--primaer); background: var(--zeile-aktiv); }
+.st-chip.leer { background: var(--flaeche-leise); }
+.st-chip.leer b { color: var(--text-leise); font-weight: 600; }
+.st-chip.mon { width: 58px; gap: 3px; }
+.st-chip.mon small { font-size: 10px; }
+.uk { display: inline-block; min-width: 17px; padding: 0 4px; border-radius: var(--radius-rund); font-size: 10.5px; font-weight: 700; line-height: 17px; text-align: center; color: var(--text); }
+.uk.t { background: var(--tag); }
+.uk.n { background: var(--nacht); }
+.uk.leer { background: var(--grund); box-shadow: inset 0 0 0 1px var(--rahmen); color: var(--text-leise); }
+
+/* ------------------------------------------------------------------ Dienstplan */
+.seite.dp-pc { display: flex; flex-direction: column; overflow: hidden; }
+.dp-pc > * { flex: 0 0 auto; }
+.pc-streifen { padding: 2px 2px 10px; margin-bottom: 8px; border-bottom: 1px solid var(--linie-fein); scrollbar-width: thin; }
+.dp-plankopf { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 0 0 10px; }
+.dp-plankopf h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.dp-plankopf .zeit { color: var(--text-leise); font-size: 13px; }
+.dp-plankopf .nav { margin-left: auto; display: flex; gap: 6px; }
+.dp-plankopf .nav .knopf { padding: 4px 10px; }
+.dp-status { display: inline-block; padding: 1px 9px; border-radius: var(--radius-rund); font-size: 11.5px; font-weight: 600; }
+.dp-status.ok { background: var(--ok-flaeche); color: var(--ok); }
+.dp-status.entwurf { background: var(--achtung-flaeche); color: var(--achtung-text); border: 1px solid var(--achtung-rand); }
+.dp-status.fehlt { background: var(--flaeche); color: var(--text-leise); }
+.dp-pc > .dp-inhalt { flex: 1 1 auto; min-height: 0; overflow: auto; }
+/* Karten: ein Abschnitt je Karte, Fahrzeugnummer rechts im Kopf; Zeilen Rolle · Zeichen · Name; in Spalten verteilt */
+.cd-spalten { column-width: 250px; column-gap: 14px; }
+.cd-karte { break-inside: avoid; margin: 0 0 14px; border: 1px solid var(--linie-fein); border-radius: var(--radius-karte); background: var(--grund); box-shadow: var(--schatten-karte); overflow: hidden; }
+.cd-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 6px 10px; background: var(--tabellenkopf); border-bottom: 1px solid var(--linie-fein); font-size: 13px; font-weight: 600; }
+.cd-kopf .fz { font-size: 11.5px; font-weight: 400; color: var(--text-leise); font-variant-numeric: tabular-nums; }
+.cd-zeile { display: grid; grid-template-columns: 68px 38px 1fr; align-items: center; gap: 4px; min-height: 26px; padding: 3px 10px; font-size: 13px; border-top: 1px solid var(--linie-fein); }
+.cd-kopf + .cd-zeile { border-top: 0; }
+.cd-zeile.nur { grid-template-columns: 1fr; }
+.cd-zeile .rolle { color: var(--text-leise); font-size: 11.5px; }
+.cd-zeile .marke-r { display: flex; align-items: center; justify-content: flex-end; gap: 3px; padding-right: 6px; color: var(--text); }
+.cd-karte.urlaub .cd-kopf { background: var(--kal-urlaub-kopf); color: var(--kal-urlaub); }
+.cd-karte.abw .cd-kopf { background: var(--kal-abwesend-kopf); color: var(--kal-abwesend); }
+.cd-karte.mensa .cd-kopf { background: var(--kopf-flaeche); }
+/* Eigene Zeile (angemeldete Person) und Sonderteil nach der direkten Planung (Wunsch 02.12.2026) */
+.cd-zeile.ich { background: var(--zeile-aktiv); color: var(--primaer); font-weight: 600; }
+.cd-zeile.ich .rolle, .cd-zeile.ich .marke-r { color: var(--primaer); }
+.cd-karte.mit-ich { border-color: var(--primaer); }
+/* „Nur meine Karten“: am Handy runder Knopf unten rechts über dem Plan, am PC kleiner runder Knopf in der Leiste; Person aus CSS (CSP ohne Bilder) */
+.nur-ich { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--primaer); background: var(--grund); color: var(--primaer); cursor: pointer; vertical-align: middle; }
+.nur-ich.an { background: var(--primaer); color: #fff; }
+.nur-ich-bild { position: relative; width: 16px; height: 16px; }
+.nur-ich-bild::before { content: ""; position: absolute; left: 4px; top: 0; width: 8px; height: 8px; border: 2px solid currentColor; border-radius: 50%; box-sizing: border-box; }
+.nur-ich-bild::after { content: ""; position: absolute; left: 1px; bottom: 0; width: 14px; height: 7px; border: 2px solid currentColor; border-bottom: 0; border-radius: 8px 8px 0 0; box-sizing: border-box; }
+.nur-ich-zahl { position: absolute; top: -5px; right: -6px; min-width: 18px; padding: 0 4px; border: 2px solid var(--primaer); border-radius: 999px; background: var(--grund); color: var(--primaer); font-size: 10.5px; font-weight: 700; line-height: 14px; text-align: center; }
+.buehne .nur-ich { position: absolute; right: 16px; bottom: 16px; z-index: 3; width: 52px; height: 52px; box-shadow: 0 3px 10px rgba(26, 86, 184, .4); }
+.buehne .nur-ich-bild { transform: scale(1.35); }
+.buehne .nur-ich-zahl { top: -3px; right: -3px; }
+.buehne .spur .tafel { padding-bottom: 80px; }
+.cd-rest-trenner { margin: 6px 0 12px; border-top: 2px solid var(--linie-fein); }
+.cd-sonder-titel { margin: 6px 0 10px; padding-top: 10px; border-top: 2px solid var(--linie-fein); font-size: 14px; font-weight: 700; }
+.cd-einsatz { break-after: avoid; margin: 2px 0 6px; font-size: 12px; font-weight: 600; color: var(--text-leise); text-transform: uppercase; letter-spacing: .04em; }
+.buehne .cd-sonder { column-width: auto; columns: 1; }
+svg.abz { display: block; overflow: visible; }
+.fr { display: inline-block; flex: none; position: relative; top: .5px; width: 10px; height: 10px; border: 1.4px solid var(--text); border-radius: 50%; }
+.zt { font-family: Consolas, monospace; font-size: 11px; color: var(--text-leise); }
+.dp-leer { margin: 18px auto; max-width: 420px; padding: 18px 20px; border: 1px solid var(--linie-fein); border-radius: var(--radius-karte); background: var(--flaeche-leise); text-align: center; color: var(--text-leise); }
+.dp-leer b { display: block; margin-bottom: 4px; font-size: 15px; color: var(--text); }
+.dp-leer p { margin: 0; font-size: 13px; }
+/* Handy: Bühne mit drei Tafeln (vorherige, gewählte, nächste Schicht); jede scrollt senkrecht, waagrecht schiebt das Skript */
+.dk-liste.buehne { position: relative; overflow: hidden; padding: 0; transition: none; touch-action: pan-y pinch-zoom; }
+.buehne .spur { position: absolute; inset: 0; will-change: transform; }
+.buehne .tafel { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; overflow-y: auto; padding: 8px; background: var(--grund); touch-action: pan-y pinch-zoom; }
+.buehne .tafel[data-r="-1"] { transform: translateX(-100%); }
+.buehne .tafel[data-r="1"] { transform: translateX(100%); }
+.buehne .tafel + .tafel { box-shadow: -1px 0 0 var(--linie-fein); }
+.buehne .cd-spalten { column-width: auto; columns: 1; }
+.buehne .cd-karte { margin-bottom: 10px; }
+
+@media (max-width: 700px) {
+  .titelleiste .tl-stand, .titelleiste .tl-name { display: none; }
+}

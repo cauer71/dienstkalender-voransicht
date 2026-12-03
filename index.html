@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<meta name="robots" content="noindex, nofollow">
+<title>Dienstkalender – Voransicht</title>
+<!-- Nur eigene Dateien mit relativen Adressen (strenge Content-Security-Policy default-src 'self'); app.js baut die Seite aus /api/ich und /api/kalender -->
+<link rel="stylesheet" href="app.css">
+<script src="voransicht.js"></script>
+<script src="dienstgrad.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<p class="laden" id="laden">Dienstkalender wird geladen …</p>
+<noscript><p class="laden">Der Dienstkalender braucht JavaScript. / Il calendario servizi richiede JavaScript.</p></noscript>
+</body>
+</html>
