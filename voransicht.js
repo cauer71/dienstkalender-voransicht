@@ -13,4 +13,16 @@
   };
   // beim ersten Öffnen gleich den Dienstplan zeigen
   try { if (!window.localStorage.getItem("dk.bereich")) { window.localStorage.setItem("dk.bereich", "dienstplan"); } } catch (e) { }
+})();// Schriftgröße der Voransicht: ?v=1 … ?v=4 (ohne = heutige Größe); Wahlleiste links unten
+(function () {
+  var m = /[?&]v=([1-4])/.exec(window.location.search), v = m ? m[1] : "";
+  if (v) { document.documentElement.classList.add("v" + v); }
+  document.addEventListener("DOMContentLoaded", function () {
+    var d = document.createElement("nav"); d.className = "v-wahl"; d.setAttribute("aria-label", "Schriftgröße");
+    [["", "Heute"], ["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]].forEach(function (x) {
+      var a = document.createElement("a"); a.textContent = x[1]; a.href = (x[0] ? "?v=" + x[0] : "./") + "#dienstplan";
+      if (x[0] === v) { a.className = "an"; } d.appendChild(a);
+    });
+    document.documentElement.appendChild(d);   // ausserhalb von body: die App ersetzt den Inhalt von body
+  });
 })();
