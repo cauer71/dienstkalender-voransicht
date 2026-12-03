@@ -402,9 +402,9 @@ body.ansicht-mobil > main { padding: 0; }
 .buehne .spur .tafel { padding-bottom: 80px; }
 /* Handy: große Schrift im Dienstplan (Wunsch 03.12.2026, Voransicht Variante 5): eine Zeile Rolle, Zeichen, Name */
 /* die Besetzung einer Karte steht in einem Feld: keine Linien zwischen den Zeilen */
-.dk-mobil .cd-zeile { font-size: 19px; min-height: 34px; padding: 3px 12px; grid-template-columns: 46px 52px 1fr; gap: 5px; border-top: 0; }
-.dk-mobil .cd-kopf + .cd-zeile { padding-top: 7px; }
-.dk-mobil .cd-zeile:last-child { padding-bottom: 7px; }
+.dk-mobil .cd-zeile { font-size: 19px; min-height: 32px; padding: 2px 12px; line-height: 1.3; grid-template-columns: 46px 52px 1fr; gap: 5px; border-top: 0; }
+.dk-mobil .cd-kopf + .cd-zeile { padding-top: 6px; }
+.dk-mobil .cd-zeile:last-child { padding-bottom: 6px; }
 .dk-mobil .cd-zeile .rolle { font-size: 13px; position: relative; top: 2px; }
 .dk-mobil .cd-zeile .marke-r svg { transform: scale(1.3); }
 .dk-mobil .cd-kopf { font-size: 15px; padding: 6px 12px; }
