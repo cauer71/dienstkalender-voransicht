@@ -438,3 +438,51 @@ svg.abz { display: block; overflow: visible; }
 @media (max-width: 700px) {
   .titelleiste .tl-stand, .titelleiste .tl-name { display: none; }
 }
+
+/* PC-Dienstplan in festen Kolonnen (04.12.2026): Leitung/EZ, ELW + 1. Mannschaft, weitere Mannschaften, Rüstwagen/DL, Flussrettung */
+.cd-kolonnen { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; align-items: start; margin-bottom: 4px; }
+.cd-kolonne { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.cd-kolonne > .cd-karte { margin: 0; }
+/* Weitere Ausrückeordnungen am PC: eingeklappt, je Einsatzart eine Spalte (04.12.2026) */
+.cd-sonder-klapp > summary.cd-sonder-titel { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; user-select: none; }
+.cd-sonder-klapp > summary::-webkit-details-marker { display: none; }
+.cd-sonder-klapp > summary::before { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; margin-right: 2px; }
+.cd-sonder-klapp[open] > summary::before { transform: translateY(-3px) rotate(45deg); }
+.cd-sonder-klapp > summary:hover { color: var(--primaer); }
+.cd-sonder-kolonnen { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 12px; }
+.cd-sonder-kolonnen .cd-einsatz { margin: 0 0 -6px; }
+/* PC-Zeilen schmaler wie am Handy (04.12.2026): Rolle, Kreis und Rangabzeichen eng beieinander, Namen nie umbrechen;
+   reicht der Platz nicht, kürzt app.js die Vornamen ab („Aufderklamm M.“), notfalls „…“ */
+.dp-pc .cd-zeile { grid-template-columns: 40px 34px 1fr; gap: 3px; padding: 3px 8px; }
+.dp-pc .cd-zeile .marke-r { padding-right: 2px; }
+.dp-pc .cd-zeile .rolle, .dp-pc .cd-zeile .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dp-pc .cd-zeile.nur { grid-template-columns: 1fr; }
+.dp-pc .cd-karte.mensa .cd-zeile { grid-template-columns: 64px 0 1fr; }
+.cd-sonder-kolonnen .cd-einsatz { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Am Handy liegt der Sonderteil in .dk-liste: dortige summary-Regeln (Pfeil rechts, Abstände) nicht übernehmen */
+.dk-liste .cd-sonder-klapp > summary { min-height: 0; padding: 10px 0 0; }
+.dk-liste .cd-sonder-klapp > summary::after { content: none; }
+/* PC-Dienstplan ausgeglichen (Konzept 4, 04.12.2026): Spaltenzahl setzt app.js nach der Fensterbreite */
+.cd-ausgeglichen { display: grid; gap: 14px; align-items: start; margin-bottom: 4px; }
+/* PC-Kalender: T/N rechteckig wie am Handy (Wunsch 04.12.2026) */
+.dienstkalender .uk-d { box-sizing: border-box; min-width: 30px; }
+/* Vorgangskennung in Meldungen und Diagnoseseite (#diagnose, 04.12.2026) */
+.vorgang { font-family: Consolas, monospace; font-size: 11.5px; color: var(--text-leise); }
+.tl-diagnose { color: rgba(255,255,255,.85); font-size: 12.5px; text-decoration: none; border-bottom: 1px dotted rgba(255,255,255,.6); white-space: nowrap; }
+.tl-diagnose:hover { color: #fff; }
+.dk-menue a.dk-menue-eintrag { display: block; color: var(--text); text-decoration: none; }
+.seite.diag { overflow: auto; }
+.diag-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.diag-abschnitt { margin: 0 0 18px; }
+.diag-abschnitt h3 { margin: 0 0 6px; font-size: 14px; }
+.diag-felder { display: grid; grid-template-columns: max-content 1fr; gap: 3px 16px; margin: 0; font-size: 13px; }
+.diag-felder dt { color: var(--text-leise); }
+.diag-felder dd { margin: 0; font-family: Consolas, monospace; font-size: 12.5px; word-break: break-all; }
+.diag-rahmen { overflow: auto; max-height: 420px; border: 1px solid var(--linie-fein); border-radius: 4px; }
+.diag-tabelle { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.diag-tabelle th { position: sticky; top: 0; background: var(--tabellenkopf); text-align: left; font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--linie-fein); }
+.diag-tabelle td { padding: 3px 8px; border-top: 1px solid var(--linie-fein); font-family: Consolas, monospace; white-space: nowrap; }
+.diag-tabelle tr.rot td { color: var(--fehler, #b3261e); }
+.diag-suchzeile { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; }
+.diag-suche { font: inherit; font-family: Consolas, monospace; padding: 4px 6px; border: 1px solid var(--rahmen); border-radius: var(--radius-feld); width: 130px; }
+.diag-leer { margin: 0; font-size: 13px; color: var(--text-leise); }

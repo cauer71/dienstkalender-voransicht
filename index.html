@@ -6,12 +6,11 @@
 <meta name="referrer" content="same-origin">
 <meta name="robots" content="noindex, nofollow">
 <title>Dienstkalender – Voransicht</title>
-<!-- Nur eigene Dateien mit relativen Adressen (strenge Content-Security-Policy default-src 'self'); app.js baut die Seite aus /api/ich und /api/kalender -->
-<link rel="stylesheet" href="app.css?s=10">
-<link rel="stylesheet" href="voransicht.css?s=10">
-<script src="voransicht.js?s=10"></script>
-<script src="dienstgrad.js?s=10" defer></script>
-<script src="app.js?s=10" defer></script>
+<!-- Demo mit erfundenen Daten: demo.js beantwortet die Abfragen der App aus daten/; ?s= gegen alte Stände im Browser -->
+<link rel="stylesheet" href="app.css?s=202612042056">
+<script src="demo.js?s=202612042056"></script>
+<script src="dienstgrad.js?s=202612042056" defer></script>
+<script src="app.js?s=202612042056" defer></script>
 </head>
 <body>
 <p class="laden" id="laden">Dienstkalender wird geladen …</p>

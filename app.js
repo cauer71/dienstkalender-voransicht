@@ -21,14 +21,14 @@
       turnus: "Turnus", jahr: "Jahr", ansicht: "Ansicht", persoenlich: "Persönlich", geraet: "Gerät",
       automatisch: "Automatisch", pc: "PC", handy: "Handy", monat: "Monat",
       vorher: "Vorheriger Monat", nachher: "Nächster Monat", heute: "Heute", zumMonat: "Zum Monat springen",
-      datum: "Datum", dienst: "Dienst", status: "Status", ich: "Ich", aushilfe: "Aushilfe",
+      datum: "Datum", dienst: "Dienst", status: "Status Schicht", ich: "Mein Dienst", aushilfe: "Aushilfe",
       urlaub: "Urlaub", auslasser: "Auslasser", abwesend: "Abwesend",
       kachelAbwesend: "abwesend", kachelAuslasserWeg: "Auslasser (gestrichen)",
       tagdienst: "Tagdienst", nachtdienst: "Nachtdienst",
       freierPlatz: "freier Urlaubsplatz", eigenerEintrag: "eigener Eintrag", gestrichen: "gestrichen", name: "Name",
-      legStatus: "Status: Personal (Anwesende/Minimum) und Funktionen nur, wenn sie fehlen (rot) oder genau erreicht sind (schwarz).",
+      legStatus: "Status Schicht: Personal (Anwesende/Minimum) und Funktionen nur, wenn sie fehlen (rot) oder genau erreicht sind (schwarz).",
       legAbwesend: "„Abwesend“ zeigt andere Abwesenheiten ohne Grund.",
-      legIch: "„Ich“: eigene Dienste, Mehrstunden, Aushilfen, Fortbildungen, Brandsicherheitswachen und Abwesenheiten.",
+      legIch: "„Mein Dienst“: eigene Dienste, Mehrstunden, Aushilfen, Fortbildungen, Brandsicherheitswachen und Abwesenheiten.",
       legAushilfe: "„Aushilfe“: Zahl der Personen, die im Dienst aushelfen.",
       aushilfeTitel: "Personen, die in diesem Dienst aushelfen (Mehrstunden und Aushilfe), ohne Namen",
       aushilfeEigen: "{0} eigener Turnus", aushilfeAndere: "{0} andere",
@@ -62,6 +62,13 @@
       keinPlanZukunft: "Für diese Schicht hat der Turnusleiter in SSAweb noch keinen Dienstplan angelegt. Er erscheint hier, sobald er angelegt ist.",
       keinPlanVergangen: "Für diese Schicht wurde in SSAweb kein Dienstplan angelegt.",
       keineDienstplaene: "Es sind noch keine Dienstpläne übertragen.",
+      vorgangX: "Vorgang {0}", diagnose: "Diagnose", diagErklaerung: "Zustand der Anwendung für die Fehlersuche, ohne Personendaten. Nur für die Turnusleitung.",
+      diagAnwendung: "Anwendung", diagDaten: "Datenstand", diagTeile: "Teile", diagUebertragungen: "Letzte Übertragungen",
+      diagFehler: "Letzte Fehler", diagAnfragen: "Letzte Anfragen", diagSuche: "Vorgang suchen", diagKeine: "Keine Einträge.",
+      diagNeu: "Aktualisieren", diagZurueck: "Zurück", diagKopieren: "Als Text kopieren", diagKopiert: "Kopiert.",
+      diagZeit: "Zeit", diagVorgang: "Vorgang", diagMethode: "Methode", diagPfad: "Pfad", diagStatus: "Status", diagMs: "ms",
+      diagName: "Name", diagPruefsumme: "Prüfsumme", diagGroesse: "Größe", diagDatei: "Datei", diagFehlt: "fehlt",
+      diagKeinRecht: "Die Diagnose ist nur für die Turnusleitung.",
       mensa: "Mensa", mensaPersonen: "{0} Personen", offiziere: "Offiziere", fremd: "Fremdschicht oder abwesend",
       nurIchAn: "Nur meine Karten zeigen", nurIchAus: "Alle Karten zeigen", nurIchKarten: "Du stehst in {0} Karten",
       nurIchKeine: "Du bist in dieser Schicht nicht eingeteilt.", alleZeigen: "Alle zeigen",
@@ -73,14 +80,14 @@
       turnus: "Turno", jahr: "Anno", ansicht: "Vista", persoenlich: "Di persona", geraet: "Dispositivo",
       automatisch: "Automatico", pc: "PC", handy: "Cellulare", monat: "Mese",
       vorher: "Mese precedente", nachher: "Mese successivo", heute: "Oggi", zumMonat: "Vai al mese",
-      datum: "Data", dienst: "Servizio", status: "Stato", ich: "Io", aushilfe: "Aiuto",
+      datum: "Data", dienst: "Servizio", status: "Stato turno", ich: "Il mio servizio", aushilfe: "Aiuto",
       urlaub: "Ferie", auslasser: "Saltaturno", abwesend: "Assenti",
       kachelAbwesend: "assente", kachelAuslasserWeg: "Saltaturno (cancellato)",
       tagdienst: "Servizio diurno", nachtdienst: "Servizio notturno",
       freierPlatz: "posto ferie libero", eigenerEintrag: "propria voce", gestrichen: "cancellato", name: "Nome",
-      legStatus: "Stato: personale (presenti/minimo) e funzioni solo se mancano (rosso) o sono raggiunti esattamente (nero).",
+      legStatus: "Stato turno: personale (presenti/minimo) e funzioni solo se mancano (rosso) o sono raggiunti esattamente (nero).",
       legAbwesend: "„Assenti“ mostra altre assenze senza motivo.",
-      legIch: "„Io“: propri servizi, ore aggiuntive, aiuti, formazioni, servizi di vigilanza antincendio e assenze.",
+      legIch: "„Il mio servizio“: propri servizi, ore aggiuntive, aiuti, formazioni, servizi di vigilanza antincendio e assenze.",
       legAushilfe: "„Aiuto“: numero di persone che aiutano nel servizio.",
       aushilfeTitel: "Persone che aiutano in questo servizio (ore aggiuntive e aiuto), senza nomi",
       aushilfeEigen: "{0} proprio turno", aushilfeAndere: "{0} altri",
@@ -113,6 +120,13 @@
       keinPlanZukunft: "Per questo turno il capoturno non ha ancora creato il registro di servizio in SSAweb. Apparirà qui appena creato.",
       keinPlanVergangen: "Per questo turno non è stato creato alcun registro di servizio in SSAweb.",
       keineDienstplaene: "Non sono ancora stati trasmessi registri di servizio.",
+      vorgangX: "Operazione {0}", diagnose: "Diagnosi", diagErklaerung: "Stato dell'applicazione per la ricerca guasti, senza dati personali. Solo per i capiturno.",
+      diagAnwendung: "Applicazione", diagDaten: "Stato dei dati", diagTeile: "Parti", diagUebertragungen: "Ultime trasmissioni",
+      diagFehler: "Ultimi errori", diagAnfragen: "Ultime richieste", diagSuche: "Cerca operazione", diagKeine: "Nessuna voce.",
+      diagNeu: "Aggiorna", diagZurueck: "Indietro", diagKopieren: "Copia come testo", diagKopiert: "Copiato.",
+      diagZeit: "Ora", diagVorgang: "Operazione", diagMethode: "Metodo", diagPfad: "Percorso", diagStatus: "Stato", diagMs: "ms",
+      diagName: "Nome", diagPruefsumme: "Checksum", diagGroesse: "Dimensione", diagDatei: "File", diagFehlt: "manca",
+      diagKeinRecht: "La diagnosi è solo per i capiturno.",
       mensa: "Mensa", mensaPersonen: "{0} persone", offiziere: "Ufficiali", fremd: "Altro turno o assente",
       nurIchAn: "Mostra solo le mie schede", nurIchAus: "Mostra tutte le schede", nurIchKarten: "Sei in {0} schede",
       nurIchKeine: "In questo turno non sei assegnato.", alleZeigen: "Mostra tutto",
@@ -226,6 +240,9 @@
   function holen(pfad) {
     return fetch(pfad, { credentials: "same-origin", redirect: "manual", cache: "no-store", headers: { "Accept": "application/json" } })
       .then(function (r) {
+        // Vorgangskennung der Anfrage (wie SSAweb): steht in Fehlermeldungen und lässt sich in der Diagnose suchen
+        var vg = r.headers && r.headers.get("X-Dienstkalender-Vorgang");
+        if (vg) { Z.vorgang = vg; }
         if (r.type === "opaqueredirect" || r.status === 401) { throw fehler("anmeldung", r.status); }
         if (r.ok) { return r.json().catch(function () { throw fehler("server", r.status); }); }
         return r.json().catch(function () { return {}; }).then(function (j) {
@@ -238,7 +255,7 @@
           if (j && typeof j.abmelden === "string") { e.abmelden = j.abmelden; }
           throw e;
         });
-      }, function () { throw fehler("netz"); });
+      }, function () { Z.vorgang = null; throw fehler("netz"); });
   }
 
   function turnusParameter(jahr) {
@@ -276,7 +293,8 @@
   // Netz- oder Serverfehler beim Laden eines Kalenders: Hinweis in der Seite, Leiste und zwischengespeicherte Monate bleiben erreichbar
   function istVoruebergehend(e) { return e && (e.art === "netz" || e.art === "server"); }
   function hinweisNichtErreichbar() {
-    return [el("span", null, t("nichtErreichbar")), " ", knopf(t("erneut"), null, function () { zeigen(); })];
+    return [el("span", null, t("nichtErreichbar")), " ", Z.vorgang ? el("span", "vorgang", t("vorgangX", Z.vorgang)) : null, " ",
+      knopf(t("erneut"), null, function () { zeigen(); })];
   }
 
   // ---------------------------------------------------------------- gemeinsame Teile
@@ -349,6 +367,7 @@
     var st = standText(), rechts = el("div", "tl-rechts");
     if (Z.ich && Z.ich.name) { rechts.appendChild(el("span", "tl-name", Z.ich.name)); }
     if (st) { rechts.appendChild(attr(el("span", "tl-stand", st.text), { title: st.titel })); }
+    if (Z.ich && Z.ich.diagnose) { rechts.appendChild(attr(el("a", "tl-diagnose", t("diagnose")), { href: "#diagnose" })); }
     rechts.appendChild(sprachwahl());
     anhaengen(rechts, abmelden());
     // ohne Anmeldung/Eintrag (Meldungsseiten) nur Logo und Name, sonst Logo und Umschalter
@@ -366,7 +385,8 @@
       k.addEventListener("click", function () { Z.menueOffen = !Z.menueOffen; zeigen(); });
       rechts.appendChild(k);
       if (Z.menueOffen) {
-        rechts.appendChild(el("div", "dk-menue", [st ? attr(el("span", "dk-menue-stand", st.text), { title: st.titel }) : null, ab]));
+        rechts.appendChild(el("div", "dk-menue", [st ? attr(el("span", "dk-menue-stand", st.text), { title: st.titel }) : null,
+          Z.ich && Z.ich.diagnose ? attr(el("a", "dk-menue-eintrag", t("diagnose")), { href: "#diagnose" }) : null, ab]));
       }
     }
     return el("div", "dk-titel", [el("span", "marke", [logoAllein().firstChild, bereichsMenue("mob-menue", true)]), rechts]);
@@ -377,7 +397,8 @@
     Z.neuZeichnen = function () { meldungsSeite(textSchluessel, zusatzSchluessel, mitNeuLaden); };
     document.documentElement.lang = Z.sprache;
     document.title = t("titel");
-    var karte = el("div", "meldung-karte", [el("h2", null, t(textSchluessel)), zusatzSchluessel ? el("p", null, t(zusatzSchluessel)) : null]);
+    var karte = el("div", "meldung-karte", [el("h2", null, t(textSchluessel)), zusatzSchluessel ? el("p", null, t(zusatzSchluessel)) : null,
+      Z.vorgang ? el("p", "vorgang", t("vorgangX", Z.vorgang)) : null]);
     // Ohne /api/ich steht die Abmeldung zusätzlich auf der Karte, damit ein falsch angemeldetes Konto gewechselt werden kann
     var abm = Z.ich ? null : abmelden("knopf");
     if (abm && textSchluessel === "nichtEingetragen") { karte.appendChild(el("p", null, t("kontoWechseln"))); }
@@ -467,7 +488,7 @@
   }
   function turnusZusatz(e) { return e.turnus ? t("turnusX", e.turnus) : null; }
 
-  // Text der Spalte „Ich“ (PC, wie Urlaubsplan.cs Eigenes.Text, Abwesenheit mit offizieller Bezeichnung)
+  // Text der Spalte „Mein Dienst“ (PC, wie Urlaubsplan.cs Eigenes.Text, Abwesenheit mit offizieller Bezeichnung)
   function ichText(e) {
     var z = zusatzText(e.zusatz), tu = turnusZusatz(e);
     switch (e.art) {
@@ -514,6 +535,7 @@
     var token = ++Z.token;
     Z.neuZeichnen = null;
     document.documentElement.lang = Z.sprache;
+    if (Z.bereich === "diagnose") { zeigeDiagnose(token); return; }
     if (Z.bereich === "dienstplan") { zeigeDienstplan(token); return; }
     if (ansicht() === "mobil") { zeigeMobil(token); } else { zeigePc(token); }
   }
@@ -525,7 +547,7 @@
   }
   // Adresse: #dienstplan bzw. #dienstplan/2026-11-30N (Lesezeichen, Neu laden); der Kalender ohne Zusatz
   function adresseSetzen() {
-    var h = Z.bereich === "dienstplan" ? "#dienstplan" + (Z.schicht ? "/" + Z.schicht : "") : "";
+    var h = Z.bereich === "diagnose" ? "#diagnose" : Z.bereich === "dienstplan" ? "#dienstplan" + (Z.schicht ? "/" + Z.schicht : "") : "";
     try { history.replaceState(null, "", window.location.pathname + window.location.search + h); } catch (e) { /* ohne History weiter */ }
   }
 
@@ -906,60 +928,262 @@
     if (x.fehlt) {
       return el("div", "dp-leer", [el("b", null, t("keinPlan")), el("p", null, x.d >= heuteIso() ? t("keinPlanZukunft") : t("keinPlanVergangen"))]);
     }
-    var spalten = el("div", "cd-spalten"), rest = null, sonder = null, einsatz = null;
-    // Direkte Planung bis einschließlich Flussrettung, dann der Sonderteil (Abschnitte mit „einsatz“, je Einsatz mit Überschrift),
-    // danach die übrigen Dienste, Abwesenheiten und Mensa (Wunsch 03.12.2026); ohne Flussrettung steht der Sonderteil am Ende.
+    if (ansicht() !== "mobil") { return planPc(x); }
+    // Handy: zuerst die direkte Planung in der Reihenfolge des PC (gedruckter Dienstplan, Wunsch 04.12.2026), dann die weiteren
+    // Ausrückeordnungen (eingeklappt, je Einsatz mit Überschrift), danach wie am PC untererTeil (übrige Dienste mit Mensa, Linie, Abwesenheiten).
     // Eigene Zeilen markiert; mit „nur meine Karten“ (Z.nurIch) nur die Karten mit einer eigenen Zeile, ohne Abwesende und Mensa.
-    var zahl = 0;
-    (x.abschnitte || []).forEach(function (a) {
-      var ziel = rest || spalten, fluss = !a.einsatz && !rest && /^FLUSSRETT/i.test(a.titel || "");
-      if (Z.nurIch && !(a.zeilen || []).some(eigen)) {
-        if (fluss) { rest = el("div", "cd-spalten cd-rest"); }
-        return;
-      }
-      zahl++;
-      if (a.einsatz) {
-        if (!sonder) { sonder = el("div", "cd-spalten cd-sonder"); }
-        if (a.einsatz !== einsatz) { einsatz = a.einsatz; sonder.appendChild(el("div", "cd-einsatz", a.einsatz)); }
-        ziel = sonder;
-      }
-      var k = el("div", "cd-karte" + (a.einsatz ? " sonder" : ""), el("div", "cd-kopf", [el("span", null, a.titel), a.fz ? el("span", "fz", a.fz) : null]));
-      (a.zeilen || []).forEach(function (z) {
-        var ich = eigen(z);
-        var zeile = el("div", "cd-zeile" + (ich ? " ich" : ""), [el("span", "rolle", rolleText(z.rolle)), zeichenFeld(z), el("span", "nm", z.name)]);
-        if (ich) { k.classList.add("mit-ich"); attr(zeile, { title: t("du") }); }
-        k.appendChild(zeile);
-      });
-      ziel.appendChild(k);
-      if (fluss) { rest = el("div", "cd-spalten cd-rest"); }
+    var teil = aufteilen(x.abschnitte);
+    var spalten = el("div", "cd-spalten"), sonder = null, einsatz = null;
+    teil.direkt.forEach(function (e) { spalten.appendChild(karteBauen(e.a)); });
+    teil.sonder.forEach(function (a) {
+      if (!sonder) { sonder = el("div", "cd-spalten cd-sonder"); }
+      if (a.einsatz !== einsatz) { einsatz = a.einsatz; sonder.appendChild(el("div", "cd-einsatz", a.einsatz)); }
+      sonder.appendChild(karteBauen(a));
     });
-    if (Z.nurIch) {
-      if (!zahl) {
-        return el("div", "dp-leer", [el("b", null, t("nurIchKeine")),
-          el("p", null, knopf(t("alleZeigen"), null, function () { nurIchSetzen(false); }))]);
-      }
-      if (!sonder) { while (rest && rest.firstChild) { spalten.appendChild(rest.firstChild); } return spalten; }
-      return el("div", "cd-plan", [spalten.firstChild ? spalten : null, el("div", "cd-sonder-titel", t("sondereinsaetze")), sonder,
-        rest && rest.firstChild ? rest : null]);
-    }
-    var unten = rest || spalten;
-    (x.abwesend || []).forEach(function (g) {
+    if (Z.nurIch && !teil.direkt.length && !teil.sonder.length && !teil.nach.length) { return nurIchLeer(); }
+    var teile = [spalten.firstChild ? spalten : null, sonder ? sonderKlapp(sonder) : null];
+    return el("div", "cd-plan", teile.concat(untererTeil(x, teil.nach)));
+  }
+
+  function nurIchLeer() {
+    return el("div", "dp-leer", [el("b", null, t("nurIchKeine")),
+      el("p", null, knopf(t("alleZeigen"), null, function () { nurIchSetzen(false); }))]);
+  }
+
+  function karteBauen(a) {
+    var k = el("div", "cd-karte" + (a.einsatz ? " sonder" : ""), el("div", "cd-kopf", [el("span", null, a.titel), a.fz ? el("span", "fz", a.fz) : null]));
+    (a.zeilen || []).forEach(function (z) {
+      var ich = eigen(z);
+      var zeile = el("div", "cd-zeile" + (ich ? " ich" : ""), [el("span", "rolle", rolleText(z.rolle)), zeichenFeld(z), el("span", "nm", z.name)]);
+      if (ich) { k.classList.add("mit-ich"); attr(zeile, { title: t("du") }); }
+      k.appendChild(zeile);
+    });
+    return k;
+  }
+
+  // Abwesenheiten als Karten
+  function abwesendKarten(x) {
+    return (x.abwesend || []).map(function (g) {
       var k = el("div", "cd-karte " + (g.art === "urlaub" ? "urlaub" : "abw"), el("div", "cd-kopf", [el("span", null, g.titel), el("span", "fz", String((g.namen || []).length))]));
       (g.namen || []).forEach(function (n) { k.appendChild(el("div", "cd-zeile nur", el("span", "nm", n))); });
-      unten.appendChild(k);
+      return k;
     });
-    if (x.mensa) {
-      unten.appendChild(el("div", "cd-karte mensa", [el("div", "cd-kopf", el("span", null, t("mensa"))),
-        el("div", "cd-zeile", [el("span", "rolle", t("turnusX", x.turnus)), el("span"), el("span", "nm", t("mensaPersonen", x.mensa.personen))]),
-        el("div", "cd-zeile", [el("span", "rolle", t("offiziere")), el("span"), el("span", "nm", String(x.mensa.offiziere))])]));
+  }
+  function mensaKarte(x) {
+    if (!x.mensa) { return null; }
+    return el("div", "cd-karte mensa", [el("div", "cd-kopf", el("span", null, t("mensa"))),
+      el("div", "cd-zeile", [el("span", "rolle", t("turnusX", x.turnus)), el("span"), el("span", "nm", t("mensaPersonen", x.mensa.personen))]),
+      el("div", "cd-zeile", [el("span", "rolle", t("offiziere")), el("span"), el("span", "nm", String(x.mensa.offiziere))])]);
+  }
+  /* Unter den weiteren Ausrückeordnungen (Wunsch 04.12.2026): Linie, die übrigen Dienste (Tankstelle, Küche, Atemschutz,
+     Aufenthaltsraum ...) und die Mensa, dann wieder eine Linie und die Abwesenheiten. Mit „nur meine Karten“ nur die Dienste
+     mit eigener Zeile, ohne Mensa und Abwesenheiten. */
+  function untererTeil(x, nach) {
+    var teile = [], dienste = nach.map(karteBauen);
+    if (!Z.nurIch && x.mensa) { dienste.push(mensaKarte(x)); }
+    if (dienste.length) { teile.push(el("div", "cd-rest-trenner"), el("div", "cd-spalten cd-rest", dienste)); }
+    var abw = Z.nurIch ? [] : abwesendKarten(x);
+    if (abw.length) { teile.push(el("div", "cd-rest-trenner"), el("div", "cd-spalten cd-rest", abw)); }
+    return teile;
+  }
+
+  // Reihenfolge des gedruckten Dienstplans (Wunsch 04.12.2026), davor Turnusleiter und Einsatzoffizier (1./2. in einer Karte):
+  // Gruppe 1 Einsatzzentrale (EZ-Karten zusammen, Nr 1-4), ELW, 1. Mannschaft, RW 1, RW 2; Gruppe 2 SEG/Ventilator, Drehleiter,
+  // Kran, Flussrettung; Gruppe 3 2./3. Mannschaft, Unterstützung DL FF, Flughafen. Andere Karten der direkten Planung und alles
+  // nach der Flussrettung (Tankstelle, Küche ...) gehören zum Rest.
+  var PC_KOLONNEN = [
+    [/^Turnusleiter/i, /Einsatzoffizier/i, /^EZ\b|^Einsatzzentrale/i, /^ELW/i, /^1\.\s*MANNSCHAFT/i, /RW/i],
+    // Drehleiter und Kran am Anfang verankert: „Unterstützung Drehleiter FF“ gehört zur dritten Gruppe
+    [/SEG|Ventil/i, /^DREHLEITER/i, /^KRAN/i, /^FLUSSRETT/i],
+    [/^[2-9]\.\s*MANNSCHAFT/i, /^Unterst/i, /^FLUGHAFEN/i]];
+  var PC_ZUSAMMEN = [[/Einsatzoffizier/i, "Einsatzoffizier", function (n) { return n + "."; }],
+    [/^EZ\b/i, "Einsatzzentrale", function (n) { return "Nr " + n; }]];
+
+  // Weitere Ausrückeordnungen am PC und am Handy eingeklappt, bis man auf die Überschrift tippt (Wunsch 04.12.2026);
+  // der Zustand bleibt beim Blättern zwischen den Schichten erhalten
+  function sonderKlapp(sonder) {
+    var klapp = attr(el("details", "cd-sonder-klapp", [el("summary", "cd-sonder-titel", t("sondereinsaetze")), sonder]), { open: !!Z.sonderOffen });
+    klapp.addEventListener("toggle", function () { Z.sonderOffen = klapp.open; namenKuerzen(sonder); });
+    return klapp;
+  }
+
+  // Mehrere Karten einer Gruppe (1./2. Einsatzoffizier, EZ 1/2 und 3/4) an der Stelle der ersten zu einer Karte mit fortlaufender Nummer
+  function zusammenfassen(liste) {
+    var aus = [], gruppen = {};
+    (liste || []).forEach(function (a) {
+      var zu = a.einsatz ? null : PC_ZUSAMMEN.filter(function (g) { return g[0].test(a.titel || ""); })[0];
+      if (!zu) { aus.push(a); return; }
+      var g = gruppen[zu[1]];
+      if (!g) { g = gruppen[zu[1]] = { titel: zu[1], zeilen: [] }; aus.push(g); }
+      (a.zeilen || []).forEach(function (z) {
+        g.zeilen.push({ rolle: zu[2](g.zeilen.length + 1), rang: z.rang, fremd: z.fremd, name: z.name, p: z.p });
+      });
+    });
+    return aus;
+  }
+
+  // Teilt die Abschnitte für PC und Handy gleich auf: direkt (Gruppe ki, Platz ri, nach der Druckreihenfolge sortiert),
+  // sonder (weitere Ausrückeordnungen, wie geliefert) und nach (übrige Dienste); mit „nur meine Karten“ nur Karten mit eigener Zeile
+  function aufteilen(abschnitte) {
+    var direkt = [], sonder = [], nach = [], nachFluss = false;
+    zusammenfassen(abschnitte).forEach(function (a, n) {
+      var zeigen = !Z.nurIch || (a.zeilen || []).some(eigen);
+      if (a.einsatz) { if (zeigen) { sonder.push(a); } return; }
+      var ki = -1, ri = 0;
+      if (!nachFluss) {
+        PC_KOLONNEN.forEach(function (muster, i) {
+          muster.forEach(function (m, j) { if (ki < 0 && m.test(a.titel || "")) { ki = i; ri = j; } });
+        });
+      }
+      if (/^FLUSSRETT/i.test(a.titel || "")) { nachFluss = true; }
+      if (!zeigen) { return; }
+      if (ki < 0) { nach.push(a); } else { direkt.push({ a: a, ki: ki, ri: ri, n: n }); }
+    });
+    direkt.sort(function (u, v) { return u.ki - v.ki || u.ri - v.ri || u.n - v.n; });
+    return { direkt: direkt, sonder: sonder, nach: nach };
+  }
+
+  // Höhe einer Karte geschätzt (für die ausgeglichene Aufteilung): Kopf 34 px, je Zeile 26 px, Abstand 14 px
+  function kartenHoehe(a) { return 34 + 26 * Math.max(1, (a.zeilen || []).length) + 14; }
+
+  // PC-Dienstplan „ausgeglichen“ (Konzept 4, gewählt 04.12.2026): die Karten in der Reihenfolge des gedruckten Dienstplans,
+  // fortlaufend auf so viele Spalten verteilt, wie bei mindestens 270 px Platz haben, und zwar so, dass die Spalten etwa gleich
+  // hoch werden. Ändert sich die Fensterbreite, wird neu verteilt. Darunter die weiteren Ausrückeordnungen (eingeklappt, je
+  // Einsatzart eine Spalte), dann untererTeil: übrige Dienste mit Mensa, Linie, Abwesenheiten.
+  function planPc(x) {
+    var teil = aufteilen(x.abschnitte), sonder = null, einsatz = null;
+    if (Z.nurIch && !teil.direkt.length && !teil.sonder.length && !teil.nach.length) { return nurIchLeer(); }
+    teil.sonder.forEach(function (a) {
+      // Je Einsatzart eine eigene Spalte (Wunsch 04.12.2026)
+      if (!sonder) { sonder = el("div", "cd-kolonnen cd-sonder-kolonnen"); }
+      if (a.einsatz !== einsatz) { einsatz = a.einsatz; sonder.appendChild(el("div", "cd-kolonne", attr(el("div", "cd-einsatz", a.einsatz), { title: a.einsatz }))); }
+      sonder.lastChild.appendChild(karteBauen(a));
+    });
+    var folge = teil.direkt.map(function (e) { return e.a; }), teile = [];
+    if (folge.length) {
+      var breite = Math.max(300, (document.querySelector(".dp-pc") || document.body).clientWidth - 40);
+      // Spaltenbreite immer nach der Fensterbreite, auch wenn weniger Karten als Spalten da sind (z. B. „nur meine Karten“)
+      var nBreite = Math.max(1, Math.floor((breite + 14) / (270 + 14))), n = Math.min(folge.length, nBreite);
+      var ziel = folge.reduce(function (s, a) { return s + kartenHoehe(a); }, 0) / n;
+      var spalten = [[]], h = 0;
+      folge.forEach(function (a, i) {
+        var hk = kartenHoehe(a), uebrig = folge.length - i;
+        // neue Spalte, wenn die halbe Karte über das Ziel ragt oder sonst nicht mehr jede Spalte eine Karte bekäme
+        if (spalten[spalten.length - 1].length && spalten.length < n && (h + hk / 2 > ziel || uebrig <= n - spalten.length)) {
+          spalten.push([]); h = 0;
+        }
+        spalten[spalten.length - 1].push(a); h += hk;
+      });
+      var raster = el("div", "cd-ausgeglichen", spalten.map(function (s) { return el("div", "cd-kolonne", s.map(karteBauen)); }));
+      raster.style.gridTemplateColumns = "repeat(" + nBreite + ", minmax(0, 1fr))"; // über CSSOM, ein style-Attribut verbietet die CSP
+      teile.push(raster);
     }
-    if (!sonder) {
-      while (rest && rest.firstChild) { spalten.appendChild(rest.firstChild); }
-      return spalten;
+    if (sonder) { teile.push(sonderKlapp(sonder)); }
+    return el("div", "cd-plan", teile.concat(untererTeil(x, teil.nach)));
+  }
+
+  // Namen am PC nie umbrechen (Wunsch 04.12.2026): passt ein Name nicht in die Zeile, werden die Vornamen von hinten her
+  // abgekürzt („Innerebner Karl Walter“ → „Innerebner Karl W.“ → „Innerebner K. W.“); der volle Name steht im Tooltip.
+  // Der Nachname (erstes Wort, bei „R Lochmann René“ die ersten beiden) bleibt; reicht auch das nicht, kürzt CSS mit „…“.
+  function namenKuerzen(wurzel) {
+    if (!wurzel) { return; }
+    Array.prototype.forEach.call(wurzel.querySelectorAll(".cd-zeile .nm"), function (n) {
+      var voll = n.getAttribute("data-voll");
+      if (voll == null) { voll = n.textContent; n.setAttribute("data-voll", voll); }
+      n.textContent = voll;
+      n.removeAttribute("title");
+      if (!n.clientWidth || n.scrollWidth <= n.clientWidth) { return; }
+      var w = voll.split(" "), fest = /^[A-ZÄÖÜ]\.?$/.test(w[0]) && w.length > 2 ? 2 : 1;
+      for (var i = w.length - 1; i >= fest && n.scrollWidth > n.clientWidth; i--) {
+        if (w[i].length > 2) { w[i] = w[i].charAt(0) + "."; n.textContent = w.join(" "); }
+      }
+      attr(n, { title: voll });
+    });
+  }
+  var kuerzenTimer = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(kuerzenTimer);
+    kuerzenTimer = setTimeout(function () {
+      var inh = document.querySelector(".dp-pc .dp-inhalt");
+      // Die ausgeglichene Aufteilung hängt von der Fensterbreite ab: neu aufbauen
+      if (inh && Z.dpAktuell) { inh.innerHTML = ""; inh.appendChild(planInhalt(Z.dpAktuell)); }
+      namenKuerzen(inh);
+    }, 120);
+  });
+
+  // ---------------------------------------------------------------- Diagnose (#diagnose, nur Turnusleitung; Wunsch 04.12.2026)
+  // Wie „Abläufe und Diagnose“ in SSAweb: Anwendung, Datenstand mit Teilen, letzte Übertragungen, Fehler und Anfragen mit
+  // Vorgangskennung; die Suche filtert die Anfragen nach einer Kennung (z. B. aus einer Fehlermeldung). Keine Personendaten.
+  function zeigeDiagnose(token) {
+    document.title = t("diagnose");
+    holen("api/diagnose").then(function (d) {
+      if (token === Z.token) { baueDiagnose(d, null); }
+    }, function (e) {
+      if (token !== Z.token) { return; }
+      baueDiagnose(null, e.art === "verboten" ? t("diagKeinRecht") : t("nichtErreichbar"));
+    });
+  }
+
+  function baueDiagnose(d, hinweis) {
+    var seite = el("div", "seite diag", el("div", "seiten-kopf", [el("h2", null, t("diagnose")), el("p", null, t("diagErklaerung"))]));
+    var knoepfe = el("div", "diag-knoepfe", [
+      knopf(t("diagNeu"), null, function () { zeigen(); }),
+      knopf(t("diagZurueck"), null, function () { bereichWechseln(lesen(SPEICHER.bereich) === "dienstplan" ? "dienstplan" : "kalender"); })]);
+    seite.appendChild(knoepfe);
+    if (hinweis) {
+      seite.appendChild(el("div", "ah ah-warn", [hinweis, Z.vorgang ? " · " + t("vorgangX", Z.vorgang) : ""]));
     }
-    var teile = [spalten, el("div", "cd-sonder-titel", t("sondereinsaetze")), sonder];
-    if (rest && rest.firstChild) { teile.push(el("div", "cd-rest-trenner")); teile.push(rest); }
-    return el("div", "cd-plan", teile);
+    if (d) {
+      var kopieren = knopf(t("diagKopieren"), null, function () {
+        var text = JSON.stringify(d, null, 2);
+        var fertig = function () { kopieren.textContent = t("diagKopiert"); };
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(fertig, function () { }); }
+      });
+      knoepfe.appendChild(kopieren);
+      var a = d.anwendung || {}, s = d.datenstand || {};
+      seite.appendChild(diagAbschnitt(t("diagAnwendung"), diagFelder([
+        ["Version", a.version], ["Gebaut", a.gebaut], ["Umgebung", a.umgebung], ["Anmeldung", a.anmeldung], ["Import", a.import],
+        [".NET", a.laufzeit], ["Maschine", a.maschine], ["Gestartet", a.gestartet], ["Jetzt", a.jetzt], ["Protokoll", a.protokoll],
+        ["Datenordner lesbar", a.datenordnerLesbar ? "ja" : "NEIN"], [t("diagVorgang"), d.vorgang]])));
+      var dp = s.dienstplaene;
+      seite.appendChild(diagAbschnitt(t("diagDaten"), diagFelder([
+        ["Folge", s.folge], ["Erstellt", s.erstellt], ["Empfangen", s.empfangen], ["Quelle", s.quelle],
+        ["Jahre", (s.jahre || []).map(function (j) { return j.jahr + " (" + j.von + " – " + j.bis + ")"; }).join(", ")],
+        ["Turnusse", (s.turnusse || []).join(" ")], ["Personen", s.personen],
+        [t("dienstplan"), dp ? dp.anzahl + " (" + dp.von + " – " + dp.bis + ")" : "–"]])));
+      seite.appendChild(diagAbschnitt(t("diagTeile"), diagTabelle([t("diagName"), t("diagPruefsumme"), t("diagDatei"), t("diagGroesse")],
+        (s.teile || []).map(function (x) {
+          return [x.name, x.pruefsumme ? x.pruefsumme.slice(0, 16) + "…" : "", x.vorhanden ? "ok" : t("diagFehlt"), x.bytes != null ? Math.round(x.bytes / 1024) + " KB" : ""];
+        }), function (r) { return r[2] !== "ok"; })));
+      var spalten = [t("diagZeit"), t("diagVorgang"), t("diagMethode"), t("diagPfad"), t("diagStatus"), t("diagMs")];
+      var zeile = function (x) { return [String(x.zeit || "").replace("T", " ").slice(0, 23), x.vorgang, x.methode, x.pfad, x.status + (x.fehler ? " " + x.fehler : ""), x.ms]; };
+      var schlecht = function (r) { return /^[45]\d\d/.test(String(r[4])); };
+      seite.appendChild(diagAbschnitt(t("diagUebertragungen"), diagTabelle(spalten, (d.uebertragungen || []).map(zeile), schlecht)));
+      seite.appendChild(diagAbschnitt(t("diagFehler"), diagTabelle(spalten, (d.fehler || []).map(zeile), schlecht)));
+      // Anfragen mit Suche nach der Vorgangskennung (Spur eines Vorgangs)
+      var suche = attr(el("input", "diag-suche"), { type: "search", placeholder: "K7M2-QX9P", "aria-label": t("diagSuche") });
+      var liste = el("div");
+      var filtern = function () {
+        var q = suche.value.trim().toUpperCase();
+        liste.innerHTML = "";
+        liste.appendChild(diagTabelle(spalten, (d.anfragen || []).filter(function (x) { return !q || String(x.vorgang).indexOf(q) >= 0; }).map(zeile), schlecht));
+      };
+      suche.addEventListener("input", filtern);
+      filtern();
+      seite.appendChild(diagAbschnitt(t("diagAnfragen"), [el("label", "diag-suchzeile", [t("diagSuche") + " ", suche]), liste]));
+    }
+    seiteErsetzen("ansicht-pc", [titelleistePc(), el("main", null, seite)]);
+  }
+  function diagAbschnitt(titel, inhalt) { return el("section", "diag-abschnitt", [el("h3", null, titel), inhalt]); }
+  function diagFelder(paare) {
+    return el("dl", "diag-felder", paare.map(function (p) { return [el("dt", null, p[0]), el("dd", null, p[1] == null || p[1] === "" ? "–" : String(p[1]))]; }));
+  }
+  function diagTabelle(koepfe, zeilen, rot) {
+    if (!zeilen.length) { return el("p", "diag-leer", t("diagKeine")); }
+    return el("div", "diag-rahmen", el("table", "diag-tabelle", [el("thead", null, el("tr", null, koepfe.map(function (k) { return el("th", null, k); }))),
+      el("tbody", null, zeilen.map(function (r) {
+        return el("tr", rot && rot(r) ? "rot" : null, r.map(function (c) { return el("td", null, c == null ? "" : String(c)); }));
+      }))]));
   }
 
   function zeigeDienstplan(token) {
@@ -984,6 +1208,7 @@
 
     if (!mobil) {
       var seite = el("div", "seite dp-pc", el("div", "seiten-kopf", [el("h2", null, t("dienstplan")), el("p", null, t("dpErklaerung"))]));
+      Z.dpAktuell = p;
       if (hinweis) { seite.appendChild(attr(el("div", "ah ah-warn", hinweis), { id: "hinweis" })); }
       var streifen = null;
       if (p) {
@@ -1001,6 +1226,7 @@
       seiteErsetzen("ansicht-pc", [titelleistePc(), el("main", null, seite)]);
       streifenMitte(streifen);
       var inh = document.querySelector(".dp-inhalt");
+      namenKuerzen(inh);
       if (inh && altPos !== null) { inh.scrollTop = altPos; }
       return;
     }
@@ -1090,7 +1316,7 @@
     Z.nurIch = lesen(SPEICHER.nurIch) === "1";
     // Bereich: Adresse (#dienstplan, #dienstplan/2026-11-30N) vor dem gespeicherten Bereich
     var hash = adresseLesen();
-    Z.bereich = hash || lesen(SPEICHER.bereich) === "dienstplan" ? "dienstplan" : "kalender";
+    Z.bereich = window.location.hash === "#diagnose" ? "diagnose" : hash || lesen(SPEICHER.bereich) === "dienstplan" ? "dienstplan" : "kalender";
     document.documentElement.lang = Z.sprache;
     document.title = t("titel");
     var laden = document.getElementById("laden");
@@ -1109,7 +1335,7 @@
       // Adresse geändert ohne Neuladen (Lesezeichen, Link, Zurück): Bereich und Schicht daraus übernehmen
       window.addEventListener("hashchange", function () {
         var h = adresseLesen();
-        Z.bereich = h ? "dienstplan" : "kalender";
+        Z.bereich = window.location.hash === "#diagnose" ? "diagnose" : h ? "dienstplan" : "kalender";
         Z.menueOffen = false;
         zeigen();
       });
