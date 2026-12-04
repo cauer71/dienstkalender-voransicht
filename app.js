@@ -730,10 +730,16 @@
     // Titelleiste mit Umschalter (titelMobil); Kopf wie im Dienstplan: Monat, Stand und rechts „Heute“
     var titel = titelMobil();
     var st = standText();
-    var kopf = el("div", "dk-monat mob-kopf", [
-      el("span", null, [el("b", null, monatName(m0)), st ? attr(el("span", "zeit", st.text), { title: st.titel }) : null]),
-      knopf(t("heute"), null, function () { Z.monat = hm; zeigen(); }, m0 === hm || monate.indexOf(hm) < 0)]);
-    kopf.lastChild.className = "knopf kopf-jetzt";
+    // Kopf je Monat; die Köpfe der Nachbarmonate wandern beim Wischen mit (kopfKarussell, Wunsch 04.12.2026)
+    var kopf = kopfKarussell(function (r) {
+      var m = r < 0 ? vor : r > 0 ? nach : m0;
+      if (!m) { return null; }
+      var k = el("div", "dk-monat mob-kopf", [
+        el("span", null, [el("b", null, monatName(m)), st ? attr(el("span", "zeit", st.text), { title: st.titel }) : null]),
+        knopf(t("heute"), null, function () { Z.monat = hm; zeigen(); }, m === hm || monate.indexOf(hm) < 0)]);
+      k.lastChild.className = "knopf kopf-jetzt";
+      return k;
+    });
 
     // Bühne mit drei Tafeln wie im Dienstplan (Wunsch 04.12.2026): voriger Monat links, gezeigter, nächster rechts; beim Wischen
     // schiebt sich der Nachbarmonat schon während der Bewegung herein. Nachbarmonate eines anderen Jahres kommen aus dessen
@@ -756,12 +762,12 @@
     });
     var unten = el("div", "dk-unten dk-streifen", streifen);
 
-    var seite = attr(el("div", "seite dk-mobil", [titel, kopf, liste, unten]), { "data-dk-ansicht": "mobil" });
+    var seite = attr(el("div", "seite dk-mobil", [titel, kopf.el, liste, unten]), { "data-dk-ansicht": "mobil" });
     var altPos = gleicheStelle(".kal-tafel[data-r=\"0\"]", mitte.getAttribute("data-inhalt"));
     seiteErsetzen("ansicht-mobil", el("main", null, seite));
     streifenMitte(streifen);
 
-    karussell(liste, spur, function (r) {
+    karussell(liste, [spur, kopf.spur], function (r) {
       var ziel = r > 0 ? nach : vor;
       return ziel ? function () { Z.monat = ziel; zeigen(); } : null;
     });
@@ -868,9 +874,17 @@
     if (x.fehlt) { return el("span", "dp-status fehlt", t("keinPlanKurz")); }
     return x.bestaetigt ? el("span", "dp-status ok", t("bestaetigt")) : el("span", "dp-status entwurf", t("nichtBestaetigt"));
   }
-  function jetztKnopf(liste) {
-    var l = laufendeSchicht(), da = liste.some(function (x) { return schichtSchluessel(x) === l; });
-    return knopf(t("jetzt"), null, function () { schichtWaehlen(l); }, !da || Z.schicht === l);
+  // „Jetzt“ zur laufenden Schicht; aus, wenn die gezeigte Schicht x (Vorgabe: die gewählte) schon die laufende ist
+  function jetztKnopf(liste, x) {
+    var l = laufendeSchicht(), da = liste.some(function (y) { return schichtSchluessel(y) === l; });
+    return knopf(t("jetzt"), null, function () { schichtWaehlen(l); }, !da || (x ? schichtSchluessel(x) : Z.schicht) === l);
+  }
+  // Kopf am Handy als eigene kleine Bühne: bau(r) liefert den Kopf für -1, 0, 1 (oder null); die Nachbarköpfe liegen links und
+  // rechts außerhalb und werden vom Karussell zusammen mit den Tafeln verschoben
+  function kopfKarussell(bau) {
+    var spur = el("div", "kopf-spur");
+    [-1, 0, 1].forEach(function (r) { var k = bau(r); if (k) { spur.appendChild(attr(k, { "data-r": String(r) })); } });
+    return { el: el("div", "kopf-buehne", spur), spur: spur };
   }
   // Kachel des Streifens: Wochentag, Tag mit Monat klein, „Tag“/„Nacht“ klein und Pille mit dem Turnusbuchstaben (– ohne Plan)
   function schichtKachel(x, gewaehlt) {
@@ -1235,8 +1249,15 @@
     // Handy
     var teile = [titelMobil()];
     if (p) {
-      teile.push(el("div", "dk-monat mob-kopf", [el("span", null, [el("b", null, wochentag(p.d) + " " + ddmmyyyy(p.d)), el("span", "zeit", planSchichtText(p))]), jetztKnopf(liste)]));
-      teile[1].lastChild.className = "knopf kopf-jetzt";
+      // Kopf je Schicht; die Köpfe der Nachbarschichten wandern beim Wischen mit (kopfKarussell, Wunsch 04.12.2026)
+      var kopf = kopfKarussell(function (r) {
+        var x = liste[i + r];
+        if (!x) { return null; }
+        var k = el("div", "dk-monat mob-kopf", [el("span", null, [el("b", null, wochentag(x.d) + " " + ddmmyyyy(x.d)), el("span", "zeit", planSchichtText(x))]), jetztKnopf(liste, x)]);
+        k.lastChild.className = "knopf kopf-jetzt";
+        return k;
+      });
+      teile.push(kopf.el);
       // Bühne mit drei Tafeln: vorherige Schicht links, gewählte, nächste rechts; beim Wischen schiebt sich die Nachbarkarte herein
       var spur = el("div", "spur", [
         attr(el("div", "tafel", liste[i - 1] ? planInhalt(liste[i - 1]) : null), { "data-r": "-1" }),
@@ -1249,7 +1270,7 @@
       teile.push(el("div", "dk-unten dk-streifen", st));
       seiteErsetzen("ansicht-mobil", el("main", null, attr(el("div", "seite dk-mobil", teile), { "data-dk-ansicht": "mobil" })));
       streifenMitte(st);
-      karussell(buehne, spur, function (r) {
+      karussell(buehne, [spur, kopf.spur], function (r) {
         var ziel = liste[i + r];
         return ziel ? function () { schichtWaehlen(schichtSchluessel(ziel)); } : null;
       });
@@ -1262,12 +1283,15 @@
   // Karussell (Dienstplan und Kalender am Handy): die Tafeln folgen dem Finger, sobald die Bewegung klar waagrecht ist (sonst
   // normales Scrollen). Loslassen nach mehr als einem Viertel der Breite oder mit Schwung: der Nachbar rastet ein; sonst federt
   // alles zurück. Ohne Nachbarn (Rand) lässt sich die Tafel nur ein Drittel so weit ziehen. nachbar(r) liefert für r = 1 (nächster)
-  // bzw. -1 (voriger) die Funktion, die zum Nachbarn wechselt, oder null.
-  function karussell(buehne, spur, nachbar) {
+  // bzw. -1 (voriger) die Funktion, die zum Nachbarn wechselt, oder null. spuren: alle Spuren, die gemeinsam verschoben werden
+  // (Tafeln und Kopf).
+  function karussell(buehne, spuren, nachbar) {
     var x0 = null, y0 = 0, t0 = 0, dx = 0, richtung = null, breite = 0;
     function setzen(px, weich) {
-      spur.style.transition = weich ? "transform .22s cubic-bezier(.2,.7,.3,1)" : "none";
-      spur.style.transform = "translateX(" + px + "px)";
+      spuren.forEach(function (s) {
+        s.style.transition = weich ? "transform .22s cubic-bezier(.2,.7,.3,1)" : "none";
+        s.style.transform = "translateX(" + px + "px)";
+      });
     }
     buehne.addEventListener("touchstart", function (e) {
       if (e.touches.length !== 1) { x0 = null; return; }
