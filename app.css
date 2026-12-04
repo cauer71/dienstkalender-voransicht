@@ -243,8 +243,6 @@ body.ansicht-mobil > main { padding: 0; }
 .dk-liste { flex: 1 1 auto; min-height: 0; overflow: auto; background: var(--grund); border: 1px solid var(--linie-fein); border-top: 0; border-radius: 0 0 12px 12px; transition: transform .18s var(--kurve-auftauchen), opacity .18s;
   /* Wischen wechselt den Monat: waagrecht weder zurückblättern im Browser noch verschieben, senkrecht scrollen und zoomen bleiben */
   overscroll-behavior-x: none; touch-action: pan-y pinch-zoom; }
-.dk-liste.weg-links { transform: translateX(-40px); opacity: .3; }
-.dk-liste.weg-rechts { transform: translateX(40px); opacity: .3; }
 .dk-liste details, .dk-zeile { border-bottom: 1px solid var(--linie-fein); }
 .dk-liste summary, .dk-zeile { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px; font-size: 13.5px; }
 .dk-liste summary { list-style: none; cursor: pointer; }
@@ -434,6 +432,7 @@ svg.abz { display: block; overflow: visible; }
 .buehne .tafel + .tafel { box-shadow: -1px 0 0 var(--linie-fein); }
 .buehne .cd-spalten { column-width: auto; columns: 1; }
 .buehne .cd-karte { margin-bottom: 10px; }
+.buehne .tafel.kal-tafel { padding: 0; } /* Kalender am Handy: Zeilen randlos wie bisher, ohne Platz für den Knopf „nur meine Karten“ */
 
 @media (max-width: 700px) {
   .titelleiste .tl-stand, .titelleiste .tl-name { display: none; }

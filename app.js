@@ -735,16 +735,16 @@
       knopf(t("heute"), null, function () { Z.monat = hm; zeigen(); }, m0 === hm || monate.indexOf(hm) < 0)]);
     kopf.lastChild.className = "knopf kopf-jetzt";
 
-    var liste = attr(el("div", "dk-liste"), { id: "dkListe", "data-inhalt": "mobil|" + m0 + (d ? "" : "|leer") });
-    if (hinweis) { liste.appendChild(el("div", "hinweis-zeile", hinweis)); }
-    var heuteZeile = null;
-    if (d) {
-      (d.tage || []).filter(function (tag) { return tag.d.slice(0, 7) === m0; }).forEach(function (tag) {
-        var z = zeileMobil(tag, tag.d === heute);
-        if (tag.d === heute) { heuteZeile = z; }
-        liste.appendChild(z);
-      });
-    }
+    // Bühne mit drei Tafeln wie im Dienstplan (Wunsch 04.12.2026): voriger Monat links, gezeigter, nächster rechts; beim Wischen
+    // schiebt sich der Nachbarmonat schon während der Bewegung herein. Nachbarmonate eines anderen Jahres kommen aus dessen
+    // Kalender, sobald er geladen ist.
+    var mitte = attr(el("div", "tafel kal-tafel"), { "data-r": "0", "data-inhalt": "mobil|" + m0 + (d ? "" : "|leer") });
+    if (hinweis) { mitte.appendChild(el("div", "hinweis-zeile", hinweis)); }
+    var heuteZeile = monatZeilen(mitte, d, m0, heute);
+    var links = attr(el("div", "tafel kal-tafel"), { "data-r": "-1" }), rechts = attr(el("div", "tafel kal-tafel"), { "data-r": "1" });
+    [[links, vor], [rechts, nach]].forEach(function (x) { if (x[1]) { nachbarFuellen(x[0], x[1], d, heute); } });
+    var spur = el("div", "spur", [links, mitte, rechts]);
+    var liste = attr(el("div", "dk-liste buehne kal-buehne", spur), { id: "dkListe" });
 
     // Fußzeile: Monatsstreifen wie der Schichtstreifen des Dienstplans (waagrecht schiebbar, gewählter Monat in der Mitte)
     var streifen = attr(el("div", "streifen"), { role: "group", "aria-label": t("monat") });
@@ -757,17 +757,38 @@
     var unten = el("div", "dk-unten dk-streifen", streifen);
 
     var seite = attr(el("div", "seite dk-mobil", [titel, kopf, liste, unten]), { "data-dk-ansicht": "mobil" });
-    var altPos = gleicheStelle(".dk-liste", liste.getAttribute("data-inhalt"));
+    var altPos = gleicheStelle(".kal-tafel[data-r=\"0\"]", mitte.getAttribute("data-inhalt"));
     seiteErsetzen("ansicht-mobil", el("main", null, seite));
     streifenMitte(streifen);
 
-    wischen(liste, vor, nach);
+    karussell(liste, spur, function (r) {
+      var ziel = r > 0 ? nach : vor;
+      return ziel ? function () { Z.monat = ziel; zeigen(); } : null;
+    });
     // gleicher Monat neu gezeichnet: Stelle behalten; sonst den heutigen Tag beim ersten Zeigen des Monats in die Mitte holen
-    if (altPos !== null) { liste.scrollTop = altPos; }
+    if (altPos !== null) { mitte.scrollTop = altPos; }
     else if (heuteZeile && !Z.gescrollt["mobil|" + m0]) {
       Z.gescrollt["mobil|" + m0] = true;
-      scrollenZu(liste, heuteZeile, Math.max(0, liste.clientHeight / 2 - 40));
+      scrollenZu(mitte, heuteZeile, Math.max(0, mitte.clientHeight / 2 - 40));
     }
+  }
+
+  // Zeilen eines Monats in eine Tafel; gibt die Zeile von heute zurück (oder null)
+  function monatZeilen(tafel, d, m, heute) {
+    var heuteZeile = null;
+    ((d && d.tage) || []).filter(function (tag) { return tag.d.slice(0, 7) === m; }).forEach(function (tag) {
+      var z = zeileMobil(tag, tag.d === heute);
+      if (tag.d === heute) { heuteZeile = z; }
+      tafel.appendChild(z);
+    });
+    return heuteZeile;
+  }
+  // Nachbarmonat: im selben Jahr aus den gezeigten Daten, sonst aus dem (zwischengespeicherten oder nachgeladenen) Kalender des Jahres
+  function nachbarFuellen(tafel, m, d, heute) {
+    var j = +m.slice(0, 4);
+    if (d && d.tage && d.tage.some(function (tag) { return tag.d.slice(0, 7) === m; })) { monatZeilen(tafel, d, m, heute); return; }
+    if (Z.ich.jahre.indexOf(j) < 0) { return; }
+    kalender(j, null).then(function (dd) { if (tafel.isConnected && !tafel.firstChild) { monatZeilen(tafel, dd, m, heute); } }, function () { /* Nachbar bleibt leer */ });
   }
 
   function zeileMobil(tag, istHeute) {
@@ -805,26 +826,6 @@
     var text = el("span", "dk-gt", [el("span", "dk-g1", g.titel || ""), g.zusatz ? el("span", "dk-g2", g.zusatz) : null]);
     if (g.kuerzel) { text.title = g.kuerzel; }
     return el("span", "dk-grund g-" + String(g.art || "").replace(/[^a-z-]/g, ""), [kz, text]);
-  }
-
-  // Monat per Wischgeste wechseln: nach links der nächste, nach rechts der vorige Monat
-  function wischen(liste, vor, nach) {
-    if (!vor && !nach) { return; }
-    var x0 = null, y0 = 0, t0 = 0;
-    liste.addEventListener("touchstart", function (e) {
-      if (e.touches.length !== 1) { x0 = null; return; }
-      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
-    }, { passive: true });
-    liste.addEventListener("touchend", function (e) {
-      if (x0 === null) { return; }
-      var p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0;
-      x0 = null;
-      if (Math.abs(dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy) || Date.now() - t0 > 800) { return; }
-      var ziel = dx < 0 ? nach : vor;
-      if (!ziel) { return; }
-      liste.classList.add(dx < 0 ? "weg-links" : "weg-rechts");
-      window.setTimeout(function () { Z.monat = ziel; zeigen(); }, 150);
-    }, { passive: true });
   }
 
   // ---------------------------------------------------------------- Dienstplan (seit 30.11.2026)
@@ -1248,17 +1249,21 @@
       teile.push(el("div", "dk-unten dk-streifen", st));
       seiteErsetzen("ansicht-mobil", el("main", null, attr(el("div", "seite dk-mobil", teile), { "data-dk-ansicht": "mobil" })));
       streifenMitte(st);
-      karussell(buehne, spur, liste, i);
+      karussell(buehne, spur, function (r) {
+        var ziel = liste[i + r];
+        return ziel ? function () { schichtWaehlen(schichtSchluessel(ziel)); } : null;
+      });
     } else {
       teile.push(el("div", "dk-liste", hinweis ? el("div", "hinweis-zeile", hinweis) : null));
       seiteErsetzen("ansicht-mobil", el("main", null, attr(el("div", "seite dk-mobil", teile), { "data-dk-ansicht": "mobil" })));
     }
   }
 
-  // Karussell: die Karten folgen dem Finger, sobald die Bewegung klar waagrecht ist (sonst normales Scrollen). Loslassen nach
-  // mehr als einem Viertel der Breite oder mit Schwung: die Nachbarschicht rastet ein; sonst federt alles zurück. Am Rand des
-  // Fensters lässt sich die Karte nur ein Drittel so weit ziehen.
-  function karussell(buehne, spur, liste, i) {
+  // Karussell (Dienstplan und Kalender am Handy): die Tafeln folgen dem Finger, sobald die Bewegung klar waagrecht ist (sonst
+  // normales Scrollen). Loslassen nach mehr als einem Viertel der Breite oder mit Schwung: der Nachbar rastet ein; sonst federt
+  // alles zurück. Ohne Nachbarn (Rand) lässt sich die Tafel nur ein Drittel so weit ziehen. nachbar(r) liefert für r = 1 (nächster)
+  // bzw. -1 (voriger) die Funktion, die zum Nachbarn wechselt, oder null.
+  function karussell(buehne, spur, nachbar) {
     var x0 = null, y0 = 0, t0 = 0, dx = 0, richtung = null, breite = 0;
     function setzen(px, weich) {
       spur.style.transition = weich ? "transform .22s cubic-bezier(.2,.7,.3,1)" : "none";
@@ -1274,17 +1279,17 @@
       var mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
       if (richtung === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) { richtung = Math.abs(mx) > 1.2 * Math.abs(my) ? "x" : "y"; }
       if (richtung !== "x") { return; }
-      dx = liste[i + (mx < 0 ? 1 : -1)] ? mx : mx / 3;
+      dx = nachbar(mx < 0 ? 1 : -1) ? mx : mx / 3;
       setzen(dx, false);
     }, { passive: true });
     buehne.addEventListener("touchend", function () {
       if (x0 === null) { return; }
       x0 = null;
       if (richtung !== "x") { return; }
-      var r = dx < 0 ? 1 : -1, ziel = liste[i + r], schwung = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.45;
-      if (ziel && (Math.abs(dx) > breite / 4 || (schwung && Math.abs(dx) > 30))) {
+      var r = dx < 0 ? 1 : -1, wechsel = nachbar(r), schwung = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.45;
+      if (wechsel && (Math.abs(dx) > breite / 4 || (schwung && Math.abs(dx) > 30))) {
         setzen(-r * breite, true);
-        window.setTimeout(function () { schichtWaehlen(schichtSchluessel(ziel)); }, 230);
+        window.setTimeout(wechsel, 230);
       } else {
         setzen(0, true);
       }
